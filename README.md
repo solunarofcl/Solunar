@@ -1,10 +1,6 @@
 # 🌟 Solunar
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/solunarofcl/Assets/main/preview/WingsofSilence_Prv.png" alt="Solunar Wings of Silence Theme Preview" width="800px" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);" />
-</p>
-
-<p align="center">
   <a href="https://solunarofcl.github.io"><img src="https://img.shields.io/badge/Website-solunarofcl.github.io-8A2BE2?style=for-the-badge" alt="Solunar Website"></a>
   <a href="https://github.com/solunarofcl/Solunar/stargazers"><img src="https://img.shields.io/github/stars/solunarofcl/Solunar?style=for-the-badge&color=8A2BE2" alt="GitHub stars"></a>
   <a href="https://github.com/solunarofcl/Solunar/blob/main/LICENSE"><img src="https://img.shields.io/github/license/solunarofcl/Solunar?style=for-the-badge&color=blue" alt="License"></a>
@@ -23,7 +19,7 @@
 | Repository | Purpose |
 |:---|:---|
 | **[solunarofcl/Solunar](https://github.com/solunarofcl/Solunar)** | Core SCSS source (`src/`) and compiled base modules (`theme/main.css`, `vencord.css`, `betterdiscord.css`) |
-| **[solunarofcl/Themes](https://github.com/solunarofcl/Themes)** | 10 curated official presets ready for Online Themes or Custom CSS |
+| **[solunarofcl/Themes](https://github.com/solunarofcl/Themes)** | 32 curated official presets ready for Online Themes or Custom CSS |
 | **[solunarofcl/Addons](https://github.com/solunarofcl/Addons)** | Optional standalone CSS add-ons (`gradients.css`, `serversize.css`) |
 | **[solunarofcl/Assets](https://github.com/solunarofcl/Assets)** | High-resolution wallpapers, SVG icons, and preview imagery |
 | **[solunarofcl/Scripts](https://github.com/solunarofcl/Scripts)** | Developer maintenance scripts (SVG encoding, class checking, validation) |
@@ -37,7 +33,6 @@ All presets live in **[solunarofcl/Themes](https://github.com/solunarofcl/Themes
 
 | Theme | Style & Palette | Wallpaper | Online Import URL |
 |:---|:---|:---|:---|
-| **Wings of Silence** | Minimalist dark-slate glass (`#53565A`) | [WingsofSilence.png](https://github.com/solunarofcl/Assets/blob/main/images/WingsofSilence.png) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/WingsofSilence.css` |
 | **Starlit Bonsai** | Midnight Milky Way indigo (`#6b8ec4`) | [StarlitBonsai.jpg](https://github.com/solunarofcl/Assets/blob/main/images/StarlitBonsai.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/StarlitBonsai.css` |
 | **Obsidian Peak** | Monochrome slate & charcoal (`#7d838e`) | [ObsidianPeak.jpg](https://github.com/solunarofcl/Assets/blob/main/images/ObsidianPeak.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/ObsidianPeak.css` |
 | **Golden Mirage** | Warm desert sand & gold (`#c99b52`) | [GoldenMirage.jpg](https://github.com/solunarofcl/Assets/blob/main/images/GoldenMirage.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/GoldenMirage.css` |
@@ -47,6 +42,29 @@ All presets live in **[solunarofcl/Themes](https://github.com/solunarofcl/Themes
 | **Crimson Rose** | Selective-color crimson noir (`#b51d2e`) | [CrimsonRose.jpg](https://github.com/solunarofcl/Assets/blob/main/images/CrimsonRose.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/CrimsonRose.css` |
 | **Lunar Dunes** | Lunar slate & blush stone (`#9e8688`) | [LunarDunes.jpg](https://github.com/solunarofcl/Assets/blob/main/images/LunarDunes.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/LunarDunes.css` |
 | **Cobalt Storm** | Electric storm cobalt (`#1f87d6`) | [CobaltStorm.jpg](https://github.com/solunarofcl/Assets/blob/main/images/CobaltStorm.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/CobaltStorm.css` |
+| **Celestial Spires** | Floating sky citadels above sunlit indigo clouds and golden starlight (`#4a9cf2`) | [CelestialSpires.jpg](https://github.com/solunarofcl/Assets/blob/main/images/CelestialSpires.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/CelestialSpires.css` |
+| **Lavender Silhouette** | Minimalist lilac anime portrait framed in deep violet-indigo shadow (`#8c79c8`) | [LavenderSilhouette.jpg](https://github.com/solunarofcl/Assets/blob/main/images/LavenderSilhouette.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/LavenderSilhouette.css` |
+| **Iridescent Glass** | Luminous silver-azure glass arcs glowing across frosted pearl light (`#648bc6`) | [IridescentGlass.jpg](https://github.com/solunarofcl/Assets/blob/main/images/IridescentGlass.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/IridescentGlass.css` |
+| **Aurora Nebula** | Jade-emerald and turquoise cosmic dust billowing through deep space (`#1fa89e`) | [AuroraNebula.jpg](https://github.com/solunarofcl/Assets/blob/main/images/AuroraNebula.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/AuroraNebula.css` |
+| **Solstice Pine** | Lone golden-lit evergreen glowing on a quiet midnight snow ridge (`#cfa05b`) | [SolsticePine.jpg](https://github.com/solunarofcl/Assets/blob/main/images/SolsticePine.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/SolsticePine.css` |
+| **Scarlet Highlands** | Crimson autumn foliage winding beside a glacier valley and slate peaks (`#c92a38`) | [ScarletHighlands.jpg](https://github.com/solunarofcl/Assets/blob/main/images/ScarletHighlands.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/ScarletHighlands.css` |
+| **Solar Nebula** | Ember-gold and violet-blue galactic clouds colliding across deep space (`#ec7b44`) | [SolarNebula.jpg](https://github.com/solunarofcl/Assets/blob/main/images/SolarNebula.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/SolarNebula.css` |
+| **Cerulean Drift** | Bioluminescent coral-tinted jellyfish drifting through bright cerulean blue (`#3b9ae8`) | [CeruleanDrift.jpg](https://github.com/solunarofcl/Assets/blob/main/images/CeruleanDrift.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/CeruleanDrift.css` |
+| **Crimson Stealth** | Stealth dragon emblem etched in blood crimson over pitch-black obsidian (`#a8181f`) | [CrimsonStealth.jpg](https://github.com/solunarofcl/Assets/blob/main/images/CrimsonStealth.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/CrimsonStealth.css` |
+| **Rosewood Horizon** | Heart-crowned silhouette tree bathed in dusty coral-rose twilight (`#e66885`) | [RosewoodHorizon.jpg](https://github.com/solunarofcl/Assets/blob/main/images/RosewoodHorizon.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/RosewoodHorizon.css` |
+| **Neon Multiverse** | Neon magenta-crimson leap across a holographic cyan skyline (`#d6365c`) | [NeonMultiverse.jpg](https://github.com/solunarofcl/Assets/blob/main/images/NeonMultiverse.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/NeonMultiverse.css` |
+| **Twilight Dunes** | Minimalist rolling dusk hills and pale moon mirrored in glassy water (`#8f6d82`) | [TwilightDunes.jpg](https://github.com/solunarofcl/Assets/blob/main/images/TwilightDunes.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/TwilightDunes.css` |
+| **Azure Breeze** | Radiant azure wind-swept sky lit by drifting golden paper lanterns (`#2a9de8`) | [AzureBreeze.jpg](https://github.com/solunarofcl/Assets/blob/main/images/AzureBreeze.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/AzureBreeze.css` |
+| **Prismatic Peaks** | Layered teal and amethyst mountain ridges under a coral-gold sunrise (`#f06c82`) | [PrismaticPeaks.jpg](https://github.com/solunarofcl/Assets/blob/main/images/PrismaticPeaks.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/PrismaticPeaks.css` |
+| **Abyssal Waves** | Electric cobalt waves rippling beneath a dark star-dusted night sky (`#305bf0`) | [AbyssalWaves.jpg](https://github.com/solunarofcl/Assets/blob/main/images/AbyssalWaves.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/AbyssalWaves.css` |
+| **Cobalt Prism** | Sculpted midnight geometry rim-lit in electric cobalt and violet glow (`#3869f5`) | [CobaltPrism.jpg](https://github.com/solunarofcl/Assets/blob/main/images/CobaltPrism.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/CobaltPrism.css` |
+| **Midnight Starfield** | Deep indigo cosmos dusted with sharp silver-blue starlight (`#4c5ec7`) | [MidnightStarfield.jpg](https://github.com/solunarofcl/Assets/blob/main/images/MidnightStarfield.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/MidnightStarfield.css` |
+| **Astral Astrolabe** | Fine silver celestial star-chart geometry against pure obsidian void (`#8c9bb8`) | [AstralAstrolabe.jpg](https://github.com/solunarofcl/Assets/blob/main/images/AstralAstrolabe.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/AstralAstrolabe.css` |
+| **Vaporwave Sunset** | Neon magenta-amber retro sun sinking behind silhouetted island palms (`#f53878`) | [VaporwaveSunset.jpg](https://github.com/solunarofcl/Assets/blob/main/images/VaporwaveSunset.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/VaporwaveSunset.css` |
+| **Hydro Sanctuary** | Translucent aqua-cyan currents and glowing ocean bubbles in serene depth (`#4cb4e0`) | [HydroSanctuary.jpg](https://github.com/solunarofcl/Assets/blob/main/images/HydroSanctuary.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/HydroSanctuary.css` |
+| **Ivory Daisy** | Soft ivory-white daisy petals with warm amber cores in frosted light (`#d48f50`) | [IvoryDaisy.jpg](https://github.com/solunarofcl/Assets/blob/main/images/IvoryDaisy.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/IvoryDaisy.css` |
+| **Cerulean Bloom** | Sculpted sapphire and ice-blue silk ribbons layered in clean light (`#1f7fd6`) | [CeruleanBloom.jpg](https://github.com/solunarofcl/Assets/blob/main/images/CeruleanBloom.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/CeruleanBloom.css` |
+| **Lunar Ascent** | Full moon rising beside a snow-dusted blue peak at cobalt twilight (`#3b6fd4`) | [LunarAscent.jpg](https://github.com/solunarofcl/Assets/blob/main/images/LunarAscent.jpg) | `https://cdn.jsdelivr.net/gh/solunarofcl/Themes@main/LunarAscent.css` |
 
 ---
 

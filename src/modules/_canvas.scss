@@ -88,14 +88,18 @@ code {
 
 #{$themes-surface}:not(.platform-osx) #{dc(bar)} > #{dc(leading)}::before {
   position: static;
-  margin-left: 10px;
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  opacity: 0.85;
   order: 2;
-  filter: drop-shadow(0 0 6px var(--hsl-main-color));
-  transition: filter var(--solunar-transition), transform var(--solunar-transition);
+  filter: drop-shadow(0 0 5px var(--hsl-main-color));
+  transition: filter var(--solunar-transition), transform var(--solunar-transition), opacity var(--solunar-transition);
 }
 
 #{$themes-surface}:not(.platform-osx) #{dc(bar)} > #{dc(leading)}:hover::before {
-  filter: drop-shadow(0 0 10px var(--hsl-hover-color));
+  opacity: 1;
+  filter: drop-shadow(0 0 9px var(--hsl-hover-color));
   transform: rotate(15deg);
 }
 

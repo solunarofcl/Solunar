@@ -6,14 +6,11 @@
   stroke-width: 4px;
 }
 
-#{dc(guilds)},
-#{dc(wrapper)}:has(> #{dc(tree)}) {
+:is(#{dc(guilds)}, nav#{dc(wrapper)}:has(#{dc(tree)})) {
   margin-bottom: var(--custom-app-panels-height);
   background: transparent;
   padding-top: 10px;
-}
 
-#{dc(guilds)} {
   #{dc(pill)} {
     bottom: 0;
   }
@@ -25,7 +22,8 @@
   #{dc(tutorialContainer)} {
     #{dc(childWrapper)} {
       background-color: var(--hsl-card-shading);
-      transition: background-color var(--solunar-transition);
+      border: 1px solid var(--glass-border);
+      transition: background-color var(--solunar-transition), border-color var(--solunar-transition);
 
       > svg {
         width: 100%;
@@ -40,10 +38,12 @@
 
     #{dc(wrapper)}:hover #{dc(childWrapper)} {
       background-color: var(--hsl-hover-color);
+      border-color: var(--glass-border-hover);
     }
 
     #{dc-all(wrapper, selected)} #{dc(childWrapper)} {
       background-color: var(--hsl-main-color);
+      border-color: var(--hsl-main-color);
     }
   }
 
@@ -95,6 +95,7 @@
 #{dc(sidebarList)} {
   border-top-left-radius: 10px;
   border: none;
+  border-top: 1px solid var(--glass-border);
   border-right: 1px solid var(--glass-border);
   backdrop-filter: none;
 
@@ -102,9 +103,21 @@
     background: var(--solunar-shading-panel);
   }
 
+  #{dc(header)} {
+    background: transparent;
+    box-shadow: none;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  #{dc(sectionDivider)} {
+    background-color: var(--glass-border);
+    box-shadow: none;
+  }
+
   #{dc(animatedContainer)} {
     background-color: transparent;
     border: none;
+    box-shadow: none;
   }
 
   // Category headers (modern left-aligned label with glowing vertical accent tick)
@@ -201,12 +214,13 @@
     }
   }
 
-  #{dc(wrapper)}:has(> #{dc(link)}) {
+  :is(#{dc(wrapper)}:has(#{dc(link)}), #{dc(link)}) {
     &#{dc(modeMuted)} :is(#{dc(name)}, #{dc(icon)}) {
       color: var(--hsl-channel-muted);
     }
 
-    &:hover #{dc(link)} {
+    &:hover #{dc(link)},
+    &:is(#{dc(link)}):hover {
       background: hsl(from var(--normal-text) h s l / 0.06);
 
       #{dc(name)},
@@ -232,8 +246,9 @@
     }
 
     &#{dc(modeSelected)} {
-      #{dc(link)} {
-        background-color: transparent;
+      #{dc(link)},
+      &#{dc(link)} {
+        background-color: transparent !important;
 
         &::before {
           @extend %solunar-sweep-active;
@@ -242,7 +257,8 @@
       }
 
       #{dc(name)},
-      #{dc(icon)} {
+      #{dc(icon)},
+      #{dc(linkTop)} {
         color: var(--hsl-channel-selected);
       }
     }
@@ -250,12 +266,12 @@
     &#{dc(modeConnected)} {
       #{dc(name)} {
         color: var(--hsl-main-color);
-        text-shadow: 0 0 3px;
+        text-shadow: 0 0 4px hsl(from var(--hsl-main-color) h s l / 0.5);
       }
 
       #{dc(icon)} {
         color: var(--hsl-main-color);
-        filter: drop-shadow(0 0 3px);
+        filter: drop-shadow(0 0 4px hsl(from var(--hsl-main-color) h s l / 0.5));
       }
     }
   }
@@ -395,6 +411,7 @@
   border-radius: 0;
   border: none;
   border-top: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
   width: 100%;
   left: 0;
   bottom: 0;
@@ -405,19 +422,26 @@
   }
 
   #{$themes-surface} & #{dc-all(button, buttonColor)} {
-    background: var(--hsl-main-color);
+    background: var(--hsl-card-shading);
+    border: 1px solid var(--glass-border);
+    color: var(--interactive-text-default);
+    border-radius: 8px;
+    transition: background-color var(--solunar-transition), border-color var(--solunar-transition), color var(--solunar-transition), box-shadow var(--solunar-transition);
 
     &:hover {
-      background: var(--hsl-hover-color);
+      background: hsl(from var(--hsl-hover-color) h s l / 0.28);
+      border-color: var(--glass-border-hover);
+      color: var(--interactive-text-active);
     }
 
     &#{dc(buttonActive)} {
-      background: hsl(from var(--hsl-main-color) h s l / 0.4);
-      color: var(--button-secondary-text-default);
-      border-color: hsl(from var(--hsl-main-color) h s l / 0.25);
+      background: hsl(from var(--hsl-main-color) h s l / 0.34);
+      border-color: var(--hsl-main-color);
+      color: var(--interactive-text-active);
+      box-shadow: 0 0 10px hsl(from var(--hsl-main-color) h s l / 0.28);
 
       &:hover {
-        background: hsl(from var(--hsl-hover-color) h s l / 0.35);
+        background: hsl(from var(--hsl-hover-color) h s l / 0.42);
       }
     }
   }

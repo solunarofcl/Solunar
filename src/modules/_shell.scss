@@ -6,10 +6,14 @@
   stroke-width: 4px;
 }
 
-:is(#{dc(guilds)}, nav#{dc(wrapper)}:has(#{dc(tree)})) {
+:is(#{dc(guilds)}, nav:has([data-list-id='guildsnav']), nav#{dc(wrapper)}:has(#{dc(tree)})) {
   margin-bottom: var(--custom-app-panels-height);
   background: transparent;
   padding-top: 10px;
+
+  [data-list-id='guildsnav'] {
+    padding-bottom: 12px;
+  }
 
   #{dc(pill)} {
     bottom: 0;
@@ -19,8 +23,8 @@
     box-shadow: 0 0 4px 1px var(--hsl-main-color);
   }
 
-  #{dc(tutorialContainer)} {
-    #{dc(childWrapper)} {
+  :is(#{dc(tutorialContainer)}, #{dc(listItem)}:has([data-list-item-id='guildsnav___home'])) {
+    :is(#{dc(childWrapper)}, #{dc(childWrapperNoHoverBg)}) {
       background-color: var(--hsl-card-shading);
       border: 1px solid var(--glass-border);
       transition: background-color var(--solunar-transition), border-color var(--solunar-transition);
@@ -36,12 +40,12 @@
       }
     }
 
-    #{dc(wrapper)}:hover #{dc(childWrapper)} {
+    #{dc(wrapper)}:hover :is(#{dc(childWrapper)}, #{dc(childWrapperNoHoverBg)}) {
       background-color: var(--hsl-hover-color);
       border-color: var(--glass-border-hover);
     }
 
-    #{dc-all(wrapper, selected)} #{dc(childWrapper)} {
+    #{dc-all(wrapper, selected)} :is(#{dc(childWrapper)}, #{dc(childWrapperNoHoverBg)}) {
       background-color: var(--hsl-main-color);
       border-color: var(--hsl-main-color);
     }

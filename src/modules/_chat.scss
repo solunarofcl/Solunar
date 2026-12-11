@@ -41,8 +41,8 @@
   background-color: transparent;
 }
 
-// Floating message hover toolbar
-#{dc(messageListItem)} :is(#{dc(popover)}, #{dc(wrapper)}:has(#{dc(button)})) {
+// Floating message hover toolbar (strictly scoped to action bar wrapper, never message wrapper_)
+#{dc(messageListItem)} :is(#{dc(buttonContainer)} #{dc(wrapper)}, #{dc(buttons)} > #{dc(wrapper)}, #{dc(buttonContainer)} #{dc(popover)}) {
   @extend %glass-popout;
 }
 
@@ -309,7 +309,8 @@
 }
 
 #{dc(wrapper)}:has(> #{dc(guildInviteContainer)}) {
-  @extend %glass-card;
+  background: transparent;
+  border: none;
 
   #{dc(statusOnline)} {
     background: var(--hsl-online-color);

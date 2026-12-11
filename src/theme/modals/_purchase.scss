@@ -2,6 +2,7 @@
 
 #{c(modals purchase backgroundRefresh)} {
   background: cv('shading.modal') !important;
+  @include glass-blur(cv('blur.modal'));
 }
 
 // NITRO TIER

@@ -1,6 +1,21 @@
 @use 'backend' as *;
 
-#{c(userSettings modalContentInner)} {
+#{c(userSettings outerContainer)},
+[class*='outerContainer_']:has([class*='sidebar_']),
+[class*='modalContent_']:has([class*='modalContentInner_']) {
+  background: cv('shading.modal');
+  @include glass-blur(cv('blur.modal'));
+}
+#{c(userSettings outerContainer)},
+[class*='outerContainer_']:has([class*='sidebar_']) {
+  #{c(userSettings modalContent)},
+  [class*='modalContent_'] {
+    background: none;
+    backdrop-filter: none;
+  }
+}
+#{c(userSettings modalContentInner)},
+[class*='modalContentInner_'] {
   background: none;
 }
 

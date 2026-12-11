@@ -57,4 +57,5 @@
 // NOTIFICATION
 .vc-notification-root {
   background: cv('shading.popout');
+  @include glass-blur(cv('blur.popout'));
 }

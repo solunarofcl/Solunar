@@ -2,3 +2,8 @@
   border: 1px solid var(--hsl-main-color);
   background-color: var(--hsl-card-shading);
 }
+
+@mixin glass-blur($radius: var(--popout-blur, 12px)) {
+  -webkit-backdrop-filter: blur($radius);
+  backdrop-filter: blur($radius);
+}

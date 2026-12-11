@@ -9,3 +9,52 @@
 #{c(popouts loading popout)} {
   background: cv('shading.popout');
 }
+
+// FROSTED GLASS BLUR FOR POPOUTS, MENUS & TOOLTIPS
+:is(
+  #{c(popouts loading popout)},
+  #{c(popouts menus menu)},
+  #{c(popouts dropdown popout)},
+  #{c(popouts dropdown dropdown)},
+  #{c(popouts search container)},
+  #{c(popouts search calendar datePicker)},
+  #{c(popouts inbox popout)},
+  #{c(popouts pins popout)},
+  #{c(popouts threads popoutBrowser)},
+  #{c(popouts threads channelPopout)},
+  #{c(popouts expressionPicker contentWrapper)},
+  #{c(popouts expressionPicker emoji picker)},
+  #{c(popouts soundboard picker)},
+  #{c(popouts autocomplete popout)},
+  #{c(popouts apps popout)},
+  #{c(popouts stickerSuggestion background)},
+  #{c(popouts mentionWarning popout)},
+  #{c(popouts vcPreview popout)},
+  #{c(popouts rolePopout popout)},
+  #{c(tooltips tooltip)},
+  #{c(settings noticeContainer)},
+  #{c(settings colorPickerPopout)},
+  #{c(userSettings games addGamePopout)},
+  #{c(userSettings nitro footerWrapperBase)},
+  #{c(memberList activityPopoutWrapper)},
+  #{c(chat buttonsWrapper)},
+  #{c(chat popover)},
+  #{c(profile popout loading profile)},
+  #{c(profile panel)},
+  #{c(profile outer)}:not(#{c(profile userSidebar)}),
+  [role='menu'][class*='menu_'],
+  [class*='loadingPopout_'],
+  [class*='customColorPicker_'],
+  [class*='addGamePopout_'],
+  [class*='layerContainer_'] [class*='popout_'],
+  [class*='layerContainer_'] [class*='tooltip_'],
+  [class*='layerContainer_'] [class*='picker_'],
+  [class*='layerContainer_'] [role='dialog']:not([class*='outerContainer_']):not([class*='modalContent_']):not([class*='root_']):not([class*='user-profile']),
+  [class*='layers_'] [role='dialog']:not([class*='outerContainer_']):not([class*='modalContent_']):not([class*='root_']):not([class*='user-profile'])
+) {
+  @include glass-blur(cv('blur.popout'));
+}
+
+#{c(popouts threads modalBrowser)} {
+  @include glass-blur(cv('blur.modal'));
+}

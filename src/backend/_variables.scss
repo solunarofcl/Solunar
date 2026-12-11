@@ -101,6 +101,12 @@ $cv: (
       code: var(--code-font),
     ),
 
+  // BLUR
+  blur: (
+      modal: var(--modal-blur, 14px),
+      popout: var(--popout-blur, 12px),
+    ),
+
   // These only have the image, attachment and filter variables.
   // Default for full background shorthand is as follows:
   // shorthand: var(img) <position> / <size> <repeat> var(attachment)

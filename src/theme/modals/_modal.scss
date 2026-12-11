@@ -1,9 +1,16 @@
 @use 'backend' as *;
 
-#{c(modals root)} {
+#{c(modals root)},
+[class*='root_'][class*='fullscreenOnMobile_'],
+[class*='rootWithShadow_'],
+[class*='focusLock_'] > [role='dialog']:not([class*='user-profile']),
+[role='dialog'][class*='root_'],
+[role='dialog'][class*='modal_'],
+[role='dialog'][class*='outerContainer_'] {
   background: cv('shading.modal');
   border: none;
   box-shadow: none;
+  @include glass-blur(cv('blur.modal'));
 }
 #{c(modals header)},
 #{c(modals body)},

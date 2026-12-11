@@ -4,7 +4,7 @@
 #{c(popouts emojiStickerPopout container)} {
   background: cv('shading.popout');
   box-shadow: none;
-  backdrop-filter: none;
+  @include glass-blur(cv('blur.popout'));
 }
 #{c(popouts emojiStickerPopout guildSection)} {
   background: transparent;

@@ -81,6 +81,8 @@ $calc: h calc(#{$sf} * s) l / alpha; // avoid repetition
   --background-size: cover;
   --background-attachment: fixed;
   --background-filter: saturate(calc(#{$sf} * 1));
+  --modal-blur: 14px;
+  --popout-blur: 12px;
 
   --user-popout-image: var(--background-image);
   --user-popout-position: var(--background-position);

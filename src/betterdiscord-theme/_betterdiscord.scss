@@ -41,6 +41,7 @@
   // notifications
   #{c(bd notification)} {
     background: cv('shading.card');
+    @include glass-blur(cv('blur.popout'));
   }
   #{c(bd notificationFooter)} {
     background: transparent;
@@ -49,6 +50,7 @@
   #{c(bd modal)} {
     background: cv('shading.card');
     border: 2px solid cv('color.main');
+    @include glass-blur(cv('blur.modal'));
   }
   #{c(bd modalFooter)} {
     background: transparent;

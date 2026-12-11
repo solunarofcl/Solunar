@@ -4,6 +4,9 @@
 #{c(modals keyboard keybindGroup)} {
   background: cv('shading.modal');
 }
+#{c(modals keyboard modal)} {
+  @include glass-blur(cv('blur.modal'));
+}
 #{c(keybinds combo)} {
   // needed to overwrite discord in some areas - eg sticker suggestion
   #{c(keybinds key)} {

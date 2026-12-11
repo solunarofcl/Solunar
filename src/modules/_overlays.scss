@@ -1,6 +1,6 @@
 @use 'core' as *;
 
-// Member list & smooth role-colored selection sweep
+// Member list & frosted role-colored cards
 #{dc(membersWrap)},
 #{dc(membersWrap)} > #{dc(container)} {
   background: none;
@@ -12,9 +12,7 @@
   border-left: 1px solid var(--glass-border);
 
   #{dc(membersGroup)} {
-    @include split-divider(currentColor, 2px, 5px);
-    color: var(--hsl-main-color);
-    font-weight: 700;
+    @include solunar-section-label(var(--hsl-main-color));
   }
 
   :is(#{dc(mulitplePlaceholderUsername)}, #{dc(placeholderAvatar)}, #{dc(placeholderUsername)}) {
@@ -33,11 +31,12 @@
   #{dc(memberInner)} {
     position: relative;
     width: 100%;
+    border-radius: 8px;
     z-index: 1;
-    transition: transform 0.1s ease;
+    transition: background-color var(--solunar-transition), box-shadow var(--solunar-transition), transform 0.1s ease;
 
     &:active {
-      transform: scale(0.95);
+      transform: scale(0.97);
     }
   }
 
@@ -52,9 +51,9 @@
     &::before {
       content: '';
       position: absolute;
-      inset: 0 0 0 -8px;
-      background: linear-gradient(to right, var(--background-mod-subtle) 90%, transparent);
-      border-radius: 4px;
+      inset: 0;
+      border-radius: 8px;
+      background: hsl(from var(--normal-text) h s l / 0.06);
       opacity: 0;
       z-index: -1;
       transition: opacity var(--solunar-transition);
@@ -63,60 +62,52 @@
     &::after {
       content: '';
       position: absolute;
-      inset: 0 calc(100% + 8px) 0 -8px;
-      background: linear-gradient(to right, var(--hsl-main-color) 90%, transparent);
-      border-radius: 4px;
-      opacity: 0.8;
+      left: 2px;
+      top: 50%;
+      width: 3px;
+      height: 0;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: var(--hsl-main-color);
+      opacity: 0;
       z-index: -1;
-      transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: height 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
     }
 
     &[style^='color:'] {
-      &::before,
+      &::before {
+        background: hsl(from currentColor h s l / 0.1);
+      }
+
       &::after {
-        background: linear-gradient(to right, currentColor 90%, transparent);
+        background: currentColor;
+        box-shadow: 0 0 8px currentColor;
       }
     }
   }
 
-  #{dc(nameplated)} #{dc(nameContainer)}[style^='color:'] {
-    &::before,
-    &::after {
-      background: linear-gradient(to right, currentColor, transparent);
-    }
-  }
-
-  #{dc(member)}:hover #{dc(nameContainer)} {
-    &::before {
-      opacity: 1;
-    }
-
-    &[style^='color:']::before {
-      opacity: 0.08;
-    }
+  #{dc(member)}:hover #{dc(nameContainer)}::before {
+    opacity: 1;
   }
 
   #{dc(selected)} {
     #{dc(childContainer)} {
-      background-color: transparent;
+      background-color: hsl(from var(--hsl-main-color) h s l / 0.16);
+      box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.32);
+      border-radius: 8px;
     }
 
     #{dc(nameContainer)} {
       -webkit-text-fill-color: var(--interactive-text-active);
-      text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
 
       &::after {
-        right: 0;
+        height: 18px;
+        opacity: 1;
       }
     }
 
     :is(#{dc(activityStatusText)}, #{dc(truncated)}, strong) {
       color: var(--interactive-text-active);
-      text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
-    }
-
-    #{dc(ownerIcon)} {
-      filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.65));
     }
   }
 }

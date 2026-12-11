@@ -107,43 +107,35 @@
     border: none;
   }
 
-  // Category headers with animated split dividers
+  // Category headers (modern left-aligned label with glowing vertical accent tick)
   #{dc(wrapperCommon)} {
-    #{dc(mainContent)} #{dc(name)} {
-      flex: 1;
-    }
-
     #{dc(name)} {
-      @include split-divider(var(--hsl-main-color), 2px, 5px, true);
-      justify-content: center;
-      color: var(--hsl-main-color);
-      font-weight: 700;
+      @include solunar-section-label(var(--hsl-main-color));
     }
 
     #{dc(children)} {
       margin-left: 6px;
     }
 
-    #{dc(addButtonIcon)} {
+    #{dc(addButtonIcon)},
+    #{dc(icon)} {
       color: var(--hsl-main-color);
-      transition: color var(--solunar-transition);
+      transition: color var(--solunar-transition), opacity var(--solunar-transition);
     }
 
     #{dc(icon)} {
-      display: none;
+      opacity: 0.78;
     }
   }
 
-  #{dc(collapsed)} #{dc(name)} {
-    &::before,
-    &::after {
-      flex-grow: 0;
-    }
+  #{dc(collapsed)} #{dc(name)}::before {
+    height: 6px;
+    opacity: 0.55;
   }
 
-  #{dc-all(wrapper, muted)} :is(#{dc(name)}, #{dc(addButtonIcon)}) {
+  #{dc-all(wrapper, muted)} :is(#{dc(name)}, #{dc(addButtonIcon)}, #{dc(icon)}) {
     color: var(--hsl-main-color);
-    opacity: 0.5;
+    opacity: 0.45;
   }
 
   #{dc(wrapper)}:has(> #{dc(mainContent)}):hover {
@@ -151,16 +143,14 @@
       color: var(--hsl-hover-color);
 
       &::before {
-        background: linear-gradient(to left, var(--hsl-hover-color) 50%, transparent);
-      }
-
-      &::after {
-        background: linear-gradient(to right, var(--hsl-hover-color) 50%, transparent);
+        background: var(--hsl-hover-color);
       }
     }
 
-    #{dc(addButtonIcon)} {
+    #{dc(addButtonIcon)},
+    #{dc(icon)} {
       color: var(--hsl-hover-color);
+      opacity: 1;
     }
   }
 
@@ -188,23 +178,14 @@
 
   #{dc(link)} {
     position: relative;
-    margin-left: 4px;
-    transition: background-color var(--solunar-transition);
-
-    &::before {
-      top: 0;
-      right: 100%;
-      bottom: 0;
-      left: 0;
-      z-index: -1;
-      border-radius: 4px;
-      transition: right var(--solunar-transition), background-color var(--solunar-transition);
-    }
+    margin: 1px 6px;
+    border-radius: 8px;
+    transition: background-color var(--solunar-transition), box-shadow var(--solunar-transition);
 
     #{dc(icon)} {
       width: 18px;
       height: 18px;
-      margin-right: 3px;
+      margin-right: 4px;
       color: var(--hsl-channel-normal);
       transition: color var(--solunar-transition), filter var(--solunar-transition);
     }
@@ -221,7 +202,7 @@
     }
 
     &:hover #{dc(link)} {
-      background: var(--background-mod-subtle);
+      background: hsl(from var(--normal-text) h s l / 0.06);
 
       #{dc(name)},
       #{dc(icon)} {
@@ -232,12 +213,12 @@
     &#{dc(modeUnreadImportant)} {
       #{dc(name)} {
         color: var(--hsl-channel-unread);
-        text-shadow: 0 0 3px;
+        text-shadow: 0 0 4px hsl(from var(--hsl-channel-unread) h s l / 0.45);
       }
 
       #{dc(icon)} {
         color: var(--hsl-channel-unread);
-        filter: drop-shadow(0 0 3px);
+        filter: drop-shadow(0 0 4px hsl(from var(--hsl-channel-unread) h s l / 0.45));
       }
 
       &:hover :is(#{dc(name)}, #{dc(icon)}) {
@@ -247,12 +228,11 @@
 
     &#{dc(modeSelected)} {
       #{dc(link)} {
-        background-color: transparent;
+        background: var(--hsl-channel-selected-bg);
+        box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.34);
 
         &::before {
-          right: 0;
-          background: var(--hsl-channel-selected-bg);
-          animation: solunar-channel-select 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+          @extend %solunar-indicator-bar;
         }
       }
 
@@ -316,6 +296,10 @@
   }
 
   #{dc(privateChannelsHeaderContainer)} {
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+
     &,
     &:hover {
       color: var(--hsl-main-color);
@@ -323,10 +307,8 @@
   }
 
   #{dc(headerText)} {
-    @include split-divider(currentColor, 2px, 5px);
-    text-transform: uppercase;
-    font-size: 14px;
-    font-weight: 700;
+    @include solunar-section-label(var(--hsl-main-color));
+    overflow: visible;
   }
 
   #{dc(privateChannelRecipientsInviteButtonIcon)} {
@@ -344,30 +326,20 @@
 
   #{dc(interactive)} {
     position: relative;
-    border-radius: 4px;
-    transition: background-color var(--solunar-transition), color var(--solunar-transition);
-
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0 100% 0 0;
-      z-index: -1;
-      border-radius: 4px;
-      transition: right var(--solunar-transition), background-color var(--solunar-transition);
-    }
+    border-radius: 8px;
+    transition: background-color var(--solunar-transition), box-shadow var(--solunar-transition), color var(--solunar-transition);
 
     &:hover {
-      background: var(--background-mod-subtle);
+      background: hsl(from var(--normal-text) h s l / 0.06);
     }
 
     &#{dc(interactiveSelected)} {
-      background-color: transparent;
+      background: hsl(from var(--hsl-main-color) h s l / 0.2);
+      box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.36);
       color: var(--interactive-text-active);
 
       &::before {
-        right: 0;
-        background: var(--hsl-main-color);
-        animation: solunar-channel-select 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        @extend %solunar-indicator-bar;
       }
 
       #{dc(activityStatusText)} {

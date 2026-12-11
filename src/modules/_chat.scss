@@ -146,24 +146,29 @@
   }
 }
 
-// Date & unread dividers
+// Date & unread dividers (razor-thin hairline + frosted glass pill)
 #{dc(divider)} {
   --divider-color: var(--hsl-main-color);
 
   &#{dc(hasContent)} {
-    border-color: transparent;
+    border-top: 1px solid var(--glass-border);
+    margin: 18px 16px 8px;
 
     #{dc(content)} {
-      @include split-divider(var(--background-mod-subtle), 1px, 10px);
-      flex: 1;
-      background: transparent;
+      @include glass-popout(var(--hsl-popout-shading), var(--glass-border), none);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
-    &#{dc(isUnread)} #{dc(content)} {
-      &::before,
-      &::after {
-        background: var(--divider-color);
+    &#{dc(isUnread)} {
+      border-top-color: hsl(from var(--divider-color) h s l / 0.55);
+
+      #{dc(content)} {
+        border-color: var(--divider-color);
+        color: var(--divider-color);
       }
     }
   }

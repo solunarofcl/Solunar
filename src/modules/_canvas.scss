@@ -107,9 +107,9 @@ code {
 
 // Scrollbars
 #{dc-any(auto, thin)}::-webkit-scrollbar-thumb {
-  background-color: hsl(from var(--hsl-main-color) h s l / 0.55);
-  border: 3px solid transparent;
-  border-radius: 7px;
+  background-color: hsl(from var(--hsl-main-color) h s l / 0.5);
+  border: 2px solid transparent;
+  border-radius: 999px;
   background-clip: content-box;
   transition: background-color 0.15s ease;
 
@@ -121,16 +121,14 @@ code {
 
 #{dc-any(auto, thin)}::-webkit-scrollbar-track {
   background: transparent;
-  border: 3px solid transparent;
-  border-radius: 7px;
 }
 
 #{dc(auto)}::-webkit-scrollbar {
-  width: 12px;
+  width: 8px;
 }
 
 #{dc(thin)}::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 // Notices, badges, media scrubbers & login screen

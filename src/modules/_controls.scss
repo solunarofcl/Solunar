@@ -245,18 +245,20 @@
 }
 
 :is(#{dc(topPill)}, #{dc(side)}) #{dc-all(themed, item)} {
+  border-radius: 8px;
+
   &:hover:not(#{dc(disabled)}) {
     background-color: var(--background-mod-subtle);
   }
 
   &#{dc(selected)},
   &#{dc(selected)}:hover:not(#{dc(disabled)}) {
-    background-color: var(--hsl-main-color);
+    background-color: hsl(from var(--hsl-main-color) h s l / 0.22);
+    box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.4);
+    color: var(--interactive-text-active);
   }
 }
 
 #{dc(side)} #{dc(header)} {
-  @include split-divider(var(--hsl-main-color), 2px, 5px);
-  color: var(--hsl-main-color);
-  justify-content: center;
+  @include solunar-section-label(var(--hsl-main-color));
 }

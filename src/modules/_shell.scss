@@ -335,22 +335,7 @@
     padding-left: 24px;
   }
 
-  :is(#{dc(avatar)}, #{dc(avatarSmall)}, #{dc(userAvatar)}, #{dc(avatarContainer)}),
-  #{dc(listCollapse)} :is(#{dc(userSmall)}, #{dc(avatarSmall)}, #{dc(avatarContainer)}, #{dc(userAvatar)}),
-  #{dc(voiceUser)} :is(#{dc(avatar)}, #{dc(avatarSmall)}, #{dc(userAvatar)}, #{dc(avatarContainer)}) {
-    border-radius: 50%;
-
-    img {
-      border-radius: 50%;
-      object-fit: cover;
-    }
-  }
-
-  #{dc(listCollapse)} :is(#{dc(userSmall)}, #{dc(avatarSmall)}, #{dc(avatarContainer)}, #{dc(userAvatar)}) {
-    overflow: hidden;
-  }
-
-  #{dc(avatar)}[style*='var(--status-speaking)']::before {
+  #{dc(list)}:not(#{dc(listCollapse)}) #{dc(avatar)}[style*='var(--status-speaking)']::before {
     content: '';
     width: 150px;
     height: 24px;
@@ -359,6 +344,40 @@
     opacity: 0.5;
     z-index: -1;
     border-radius: 999px 0 0 999px;
+  }
+}
+
+// Enforce circular cropping for voice channel user avatars (including collapsed overlapping facepiles)
+:is(#{dc(sidebarList)}, #{dc(listCollapse)}, #{dc(voiceUser)}) :is(
+  #{dc(avatar)},
+  #{dc(avatarSmall)},
+  #{dc(userAvatar)},
+  #{dc(avatarContainer)}
+) {
+  border-radius: 50% !important;
+
+  img {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+  }
+}
+
+#{dc(listCollapse)} {
+  :is(#{dc(userAvatar)}, #{dc(avatar)}, #{dc(avatarSmall)}, #{dc(avatarContainer)}) {
+    overflow: hidden !important;
+    background-size: cover !important;
+    background-position: center !important;
+    clip-path: inset(0 round 50%) !important;
+    -webkit-clip-path: inset(0 round 50%) !important;
+
+    &[style*='var(--status-speaking)']::before {
+      content: none !important;
+    }
+  }
+
+  img {
+    border-radius: 50% !important;
+    object-fit: cover !important;
   }
 }
 

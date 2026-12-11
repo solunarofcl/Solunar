@@ -99,8 +99,6 @@
 #{dc(sidebarList)} {
   border-top-left-radius: 10px;
   border: none;
-  border-top: 1px solid var(--glass-border);
-  border-right: 1px solid var(--glass-border);
   backdrop-filter: none;
 
   > nav#{dc(container)} {
@@ -110,12 +108,24 @@
   #{dc(header)} {
     background: transparent;
     box-shadow: none;
-    border-bottom: 1px solid var(--glass-border);
+    border: none;
+
+    &::after {
+      display: none;
+    }
   }
 
   #{dc(sectionDivider)} {
-    background-color: var(--glass-border);
+    background-color: hsl(from var(--normal-text) h s l / 0.08);
     box-shadow: none;
+    border: none;
+  }
+
+  #{dc(scroller)} {
+    &::before,
+    &::after {
+      display: none;
+    }
   }
 
   #{dc(animatedContainer)} {
@@ -313,7 +323,7 @@
 // Private channels / DMs
 #{dc(privateChannels)} {
   background: var(--solunar-shading-panel);
-  border-right: 1px solid var(--glass-border);
+  border: none;
 
   #{dc(searchBar)} {
     background: transparent;
@@ -341,7 +351,7 @@
   }
 
   #{dc(privateChannelsHeaderContainer)} {
-    border-bottom: 1px solid var(--glass-border);
+    border-bottom: 1px solid hsl(from var(--normal-text) h s l / 0.07);
     margin-bottom: 6px;
     padding-bottom: 6px;
 
@@ -414,7 +424,7 @@
   background: var(--solunar-shading-chrome);
   border-radius: 0;
   border: none;
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid hsl(from var(--normal-text) h s l / 0.07);
   backdrop-filter: blur(var(--glass-blur));
   width: 100%;
   left: 0;
@@ -487,7 +497,7 @@
 // Top channel / DM header bar & search
 #{$themes-all} section#{dc(themed)} {
   background: var(--solunar-shading-chrome);
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1px solid hsl(from var(--normal-text) h s l / 0.07);
 
   #{dc(dot)} {
     display: none;

@@ -1,11 +1,9 @@
-@keyframes solunar-pill-in {
+@keyframes solunar-channel-select {
   from {
-    opacity: 0;
-    transform: translateY(-50%) scaleY(0.25);
+    right: 100%;
   }
   to {
-    opacity: 1;
-    transform: translateY(-50%) scaleY(1);
+    right: 0;
   }
 }
 

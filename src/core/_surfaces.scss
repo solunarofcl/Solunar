@@ -23,20 +23,21 @@
   border: 1px solid var(--glass-border);
 }
 
-/// Shared signature Solunar active glowing left pill bar.
-%solunar-indicator-bar {
+/// Shared sweeping frosted glass selection backdrop + 3px left glowing accent rim
+%solunar-sweep-before {
   content: '';
   position: absolute;
-  left: 2px;
-  top: 50%;
-  width: 3px;
-  height: 18px;
-  transform: translateY(-50%);
-  border-radius: 999px;
-  background: var(--hsl-main-color);
-  box-shadow: 0 0 8px hsl(from var(--hsl-main-color) h s l / 0.75);
-  animation: solunar-pill-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+  inset: 0 100% 0 0;
+  z-index: -1;
+  border-radius: 8px;
+  transition: right var(--solunar-transition), background-color var(--solunar-transition);
+}
+
+%solunar-sweep-active {
+  right: 0;
+  background: hsl(from var(--hsl-main-color) h s l / 0.22);
+  box-shadow: inset 3px 0 0 0 var(--hsl-main-color), inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.36);
+  animation: solunar-channel-select 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /// Parameterized surface mixins for addon targets or custom overrides.

@@ -178,9 +178,14 @@
 
   #{dc(link)} {
     position: relative;
+    z-index: 0;
     margin: 1px 6px;
     border-radius: 8px;
-    transition: background-color var(--solunar-transition), box-shadow var(--solunar-transition);
+    transition: background-color var(--solunar-transition);
+
+    &::before {
+      @extend %solunar-sweep-before;
+    }
 
     #{dc(icon)} {
       width: 18px;
@@ -228,11 +233,11 @@
 
     &#{dc(modeSelected)} {
       #{dc(link)} {
-        background: var(--hsl-channel-selected-bg);
-        box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.34);
+        background-color: transparent;
 
         &::before {
-          @extend %solunar-indicator-bar;
+          @extend %solunar-sweep-active;
+          background: var(--hsl-channel-selected-bg);
         }
       }
 
@@ -346,8 +351,13 @@
 
   #{dc(interactive)} {
     position: relative;
+    z-index: 0;
     border-radius: 8px;
-    transition: background-color var(--solunar-transition), box-shadow var(--solunar-transition), color var(--solunar-transition);
+    transition: background-color var(--solunar-transition), color var(--solunar-transition);
+
+    &::before {
+      @extend %solunar-sweep-before;
+    }
 
     #{dc(link)} {
       background: transparent;
@@ -359,12 +369,11 @@
 
     &#{dc(interactiveSelected)},
     &#{dc(selected)} {
-      background: hsl(from var(--hsl-main-color) h s l / 0.22);
-      box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.4);
+      background-color: transparent;
       color: var(--interactive-text-active);
 
       &::before {
-        @extend %solunar-indicator-bar;
+        @extend %solunar-sweep-active;
       }
 
       #{dc(link)},

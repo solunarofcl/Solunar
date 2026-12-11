@@ -111,24 +111,39 @@
   }
 }
 
-// Call & voice stage
-#{dc(callContainer)} {
-  background: var(--solunar-shading-bg);
+// Call & voice stage (clear Discord's opaque black call wrappers & style idle avatar tiles as dark glass)
+#{$themes-all} :is(
+  #{dc(chat)}:has(#{dc(videoControls)}, #{dc(callContainer)}),
+  #{dc(wrapper)}:has(> #{dc(callContainer)}, #{dc(videoControls)}, #{dc(videoGridWrapper)}),
+  #{dc(channelChatWrapper)},
+  #{dc(callContainer)},
+  #{dc(videoGridWrapper)},
+  #{dc(videoGrid)}
+) {
+  background: transparent !important;
   border: none;
 }
 
-:is(#{dc(callContainer)}, #{dc(channelChatWrapper)}) #{dc(wrapper)},
-#{dc(channelChatWrapper)} {
-  background: transparent;
-
-  &#{dc(minimum)} {
-    background: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.6));
-  }
+#{$themes-all} #{dc(root)}:has(> #{dc(videoControls)}) {
+  background: var(--solunar-shading-bg) !important;
+  border: none;
 }
 
-#{dc(callContainer)} {
-  #{dc(pulseGradient)} {
-    display: none;
+#{$themes-all} #{dc(wrapper)}:has(> #{dc(callContainer)}, #{dc(videoControls)})#{dc(minimum)} {
+  background: var(--solunar-shading-chrome) !important;
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+:is(#{dc(callContainer)}, #{dc(videoControls)}) {
+  :is(#{dc(pulseGradient)}, #{dc(gradientContainer)}) {
+    background: none !important;
+    opacity: 0;
+  }
+
+  #{dc(headerWrapper)},
+  #{dc(headerBar)},
+  section#{dc('transparent')} {
+    background: transparent !important;
   }
 
   #{dc(clipsEnabledIndicator)} #{dc(badge)} {
@@ -144,6 +159,19 @@
   #{dc(colorable)}#{dc(disconnect)} {
     background: var(--hsl-danger-color);
   }
+}
+
+[data-call-tile],
+#{dc(wrapper)}:has(> [data-call-tile]),
+[data-call-tile] > #{dc(tileChild)} {
+  background: transparent !important;
+}
+
+[data-call-tile] #{dc(content)} > #{dc(background)} {
+  background-color: var(--hsl-card-shading) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--solunar-radius);
+  box-shadow: inset 0 0 0 1px var(--glass-border);
 }
 
 // Date & unread dividers (razor-thin hairline + frosted glass pill)

@@ -151,6 +151,21 @@
 #{c(sidebar server channels voice listGeneric)} {
   padding-left: 24px;
 }
+#{c(sidebar server channels voice avatar)},
+#{c(sidebar server channels voice avatarSmall)},
+#{c(sidebar server channels voice userAvatar)},
+#{c(sidebar server channels voice avatarContainer)},
+[class*='listCollapse_'] :is([class*='userSmall_'], [class*='avatarSmall_'], [class*='avatarContainer_'], [class*='userAvatar_']),
+[class*='voiceUser_'] :is([class*='avatar_'], [class*='avatarSmall_'], [class*='userAvatar_'], [class*='avatarContainer_']) {
+  border-radius: 50%;
+  img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+[class*='listCollapse_'] :is([class*='userSmall_'], [class*='avatarSmall_'], [class*='avatarContainer_'], [class*='userAvatar_']) {
+  overflow: hidden;
+}
 #{c(sidebar server channels voice avatar)}[style*='var(--status-speaking)']::before {
   content: '';
   width: 150px;

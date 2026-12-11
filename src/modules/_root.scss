@@ -19,16 +19,16 @@
   --hsl-input-shading: hsl(from var(--input-shading) h calc(var(--saturation-factor, 1) * s) l / alpha);
   --hsl-input-border-shading: hsl(from var(--hsl-input-shading) h s l / 0.14);
 
-  --solunar-shading-bg: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.4));
-  --solunar-shading-panel: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.25));
-  --solunar-shading-subtle: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.3));
-  --solunar-shading-chrome: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.52));
+  --solunar-shading-bg: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.1));
+  --solunar-shading-panel: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.06));
+  --solunar-shading-subtle: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.08));
+  --solunar-shading-chrome: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.42));
 
-  --glass-border: var(--border-color, hsl(from var(--normal-text) h s l / 0.11));
-  --glass-border-hover: hsl(from var(--hsl-main-color) h s l / 0.55);
-  --glass-highlight: hsl(from var(--normal-text) h s l / 0.06);
-  --glass-shadow: 0 12px 32px rgb(0 0 0 / 0.38), 0 0 0 1px var(--glass-border);
-  --glass-shadow-sm: 0 4px 16px rgb(0 0 0 / 0.24), 0 0 0 1px var(--glass-border);
+  --glass-border: var(--border-color, hsl(from var(--normal-text) h s l / 0.08));
+  --glass-border-hover: hsl(from var(--hsl-main-color) h s l / 0.5);
+  --glass-highlight: hsl(from var(--normal-text) h s l / 0.05);
+  --glass-shadow: 0 12px 32px rgb(0 0 0 / 0.42), 0 0 0 1px var(--glass-border);
+  --glass-shadow-sm: 0 4px 16px rgb(0 0 0 / 0.28), 0 0 0 1px var(--glass-border);
 
   // Visual Refresh base & elevated token bindings
   --app-frame-background: transparent;

@@ -105,10 +105,15 @@
     background: var(--solunar-shading-panel);
   }
 
+  // Frosted sticky server title prevents scrolled Events/channels from bleeding behind title text
   #{dc(header)} {
-    background: transparent;
+    position: relative;
+    z-index: 2;
+    background: var(--solunar-shading-chrome);
+    backdrop-filter: blur(var(--glass-blur));
     box-shadow: none;
     border: none;
+    border-bottom: 1px solid hsl(from var(--normal-text) h s l / 0.06);
 
     &::after {
       display: none;
@@ -116,12 +121,26 @@
   }
 
   #{dc(sectionDivider)} {
-    background-color: hsl(from var(--normal-text) h s l / 0.08);
+    background: hsl(from var(--normal-text) h s l / 0.07) !important;
+    box-shadow: none !important;
+    border: none !important;
+    height: 1px !important;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  :is(#{dc(gradientTop)}, #{dc(gradientBottom)}, #{dc(scrollGradient)}, #{dc(fadeTop)}, #{dc(fadeBottom)}, #{dc(bottomDivider)}) {
+    display: none;
+    background: none;
     box-shadow: none;
-    border: none;
   }
 
   #{dc(scroller)} {
+    background: transparent;
+
     &::before,
     &::after {
       display: none;
@@ -207,6 +226,8 @@
     position: relative;
     z-index: 0;
     margin: 1px 6px;
+    border: none !important;
+    box-shadow: none !important;
     border-radius: 8px;
     transition: background-color var(--solunar-transition);
 
@@ -236,6 +257,8 @@
     &:hover #{dc(link)},
     &:is(#{dc(link)}):hover {
       background: hsl(from var(--normal-text) h s l / 0.06);
+      border: none !important;
+      box-shadow: none !important;
 
       #{dc(name)},
       #{dc(icon)} {
@@ -424,20 +447,26 @@
   background: var(--solunar-shading-chrome);
   border-radius: 0;
   border: none;
-  border-top: 1px solid hsl(from var(--normal-text) h s l / 0.07);
+  border-top: 1px solid hsl(from var(--normal-text) h s l / 0.06);
   backdrop-filter: blur(var(--glass-blur));
+  box-shadow: none;
   width: 100%;
   left: 0;
   bottom: 0;
   padding: 8px;
+
+  &::before,
+  &::after {
+    display: none;
+  }
 
   #{$themes-surface} & #{dc(panel)} {
     background-color: transparent;
   }
 
   #{$themes-surface} & #{dc-all(button, buttonColor)} {
-    background: var(--hsl-card-shading);
-    border: 1px solid var(--glass-border);
+    background: hsl(from var(--normal-text) h s l / 0.05);
+    border: 1px solid hsl(from var(--normal-text) h s l / 0.07);
     color: var(--interactive-text-default);
     border-radius: 8px;
     transition: background-color var(--solunar-transition), border-color var(--solunar-transition), color var(--solunar-transition), box-shadow var(--solunar-transition);

@@ -53,49 +53,49 @@
   --channel-muted: var(--interactive-muted);
   --channel-hover: var(--interactive-text-hover);
   --channel-selected: var(--interactive-text-active);
-  --channel-selected-bg: linear-gradient(90deg, hsl(from var(--hsl-main-color) h s l / 0.34) 0%, hsl(from var(--hsl-main-color) h s l / 0.12) 100%);
+  --channel-selected-bg: linear-gradient(90deg, hsl(from var(--hsl-main-color) h s l / 0.3) 0%, hsl(from var(--hsl-main-color) h s l / 0.08) 100%);
   --channel-unread: #8eb0e3;
   --channel-unread-hover: #b4ccf0;
   --focus-color: var(--main-color);
 }
 
-// Adaptive shading defaults across Light / Ash / Dark / Onyx modes
+// Adaptive shading defaults across Light / Ash / Dark / Onyx modes (Minimal Dark Glass)
 :is(.theme-light, .theme-dark .theme-light) {
   --background-shading: rgb(235 241 250 / 0.36);
   --card-shading: rgb(235 241 250 / 0.3);
-  --popout-shading: rgb(242 246 253 / 0.8);
-  --modal-shading: rgb(242 246 253 / 0.62);
+  --popout-shading: rgb(242 246 253 / 0.84);
+  --modal-shading: rgb(242 246 253 / 0.68);
   --input-shading: rgb(16 22 36 / 0.24);
   --normal-text: #1c2433;
   --muted-text: #56637a;
 }
 
 :is(.theme-dark, .theme-light .theme-dark) {
-  --background-shading: rgb(8 12 22 / 0.44);
-  --card-shading: rgb(12 18 32 / 0.34);
-  --popout-shading: rgb(10 15 28 / 0.76);
-  --modal-shading: rgb(10 15 28 / 0.58);
-  --input-shading: rgb(180 205 245 / 0.06);
-  --normal-text: #dfe7f2;
-  --muted-text: #95a5bd;
+  --background-shading: rgb(5 8 14 / 0.54);
+  --card-shading: rgb(10 14 24 / 0.28);
+  --popout-shading: rgb(7 10 18 / 0.84);
+  --modal-shading: rgb(7 10 18 / 0.72);
+  --input-shading: rgb(200 220 255 / 0.05);
+  --normal-text: #e2e8f2;
+  --muted-text: #92a2ba;
 }
 
 :is(.theme-darker, .theme-light .theme-darker) {
-  --background-shading: rgb(6 9 18 / 0.6);
-  --card-shading: rgb(10 15 28 / 0.42);
-  --popout-shading: rgb(8 12 24 / 0.85);
-  --modal-shading: rgb(8 12 24 / 0.7);
-  --input-shading: rgb(180 205 245 / 0.06);
+  --background-shading: rgb(3 5 10 / 0.68);
+  --card-shading: rgb(8 12 20 / 0.36);
+  --popout-shading: rgb(5 8 14 / 0.88);
+  --modal-shading: rgb(5 8 14 / 0.78);
+  --input-shading: rgb(200 220 255 / 0.05);
   --normal-text: #edf2fa;
-  --muted-text: #8b9bb5;
+  --muted-text: #8999b3;
 }
 
 :is(.theme-midnight, .theme-light .theme-midnight) {
-  --background-shading: rgb(4 6 12 / 0.78);
-  --card-shading: rgb(8 12 22 / 0.52);
-  --popout-shading: rgb(6 9 18 / 0.92);
-  --modal-shading: rgb(6 9 18 / 0.8);
-  --input-shading: rgb(180 205 245 / 0.05);
+  --background-shading: rgb(0 0 0 / 0.8);
+  --card-shading: rgb(6 9 16 / 0.44);
+  --popout-shading: rgb(4 6 12 / 0.92);
+  --modal-shading: rgb(4 6 12 / 0.84);
+  --input-shading: rgb(200 220 255 / 0.04);
   --normal-text: #e6ecf5;
   --muted-text: #7b8ba6;
 }

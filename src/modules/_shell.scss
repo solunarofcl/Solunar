@@ -138,6 +138,10 @@
     box-shadow: none;
   }
 
+  #{dc-any(headerEllipseBackdrop, headerEllipseForeground, headerGlass)} {
+    display: none;
+  }
+
   #{dc(scroller)} {
     background: transparent;
 
@@ -200,12 +204,12 @@
     }
   }
 
-  // Channel items & state transitions
-  #{dc(unread)} {
+  // Channel items & state transitions (scoped to channel rows so top/bottom unread bars do not glow)
+  #{dc(wrapper)}:has(#{dc(link)}) #{dc(unread)} {
     box-shadow: 0 0 6px 1px var(--hsl-main-color);
   }
 
-  #{dc(bar)}:is(:has(> #{dc(barText)}), :has(> #{dc(text)})) {
+  #{dc(bar)}:not(#{dc(hidden)}):is(:has(> #{dc(barText)}), :has(> #{dc(text)})) {
     background-color: var(--hsl-main-color);
     border-color: var(--hsl-main-color);
   }

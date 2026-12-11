@@ -1,0 +1,262 @@
+@use 'core' as *;
+
+// Legacy + Modern Mana button system (scoped so icon circles keep native shape)
+#{dc(button)}:is(#{dc(lookFilled)}, #{dc(lookOutlined)}, #{dc(primary)}, #{dc(secondary)}, #{dc(active)}, #{dc(critical-primary)}, #{dc(critical-secondary)}) {
+  border-radius: 6px;
+  transition: background-color var(--solunar-transition), border-color var(--solunar-transition), box-shadow var(--solunar-transition), transform 0.1s ease;
+
+  &:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+}
+
+#{dc(lookFilled)} {
+  &:is(#{dc(colorBrand)}, #{dc(colorPrimary)}) {
+    background-color: var(--hsl-main-color);
+    border: none;
+
+    &:hover {
+      background-color: var(--hsl-hover-color);
+    }
+
+    &:disabled {
+      background-color: var(--hsl-main-color);
+      opacity: 0.6;
+    }
+  }
+
+  &#{dc(colorGreen)} {
+    background-color: var(--hsl-success-color);
+    border: none;
+
+    &:hover,
+    &:disabled {
+      background-color: hsl(from var(--hsl-success-color) h s l / 0.82);
+    }
+  }
+
+  &#{dc(colorRed)} {
+    background-color: var(--hsl-danger-color);
+    border: none;
+
+    &:hover {
+      background-color: hsl(from var(--hsl-danger-color) h s l / 0.82);
+    }
+
+    &:disabled {
+      background-color: var(--hsl-danger-color);
+      opacity: 0.6;
+    }
+  }
+
+  &:is(#{dc(colorWhite)}, #{dc(colorBrandInverted)}) {
+    color: var(--hsl-main-color);
+    border: none;
+
+    &:hover {
+      color: var(--hsl-hover-color);
+    }
+  }
+}
+
+#{dc(lookOutlined)} {
+  &:is(#{dc(colorBrand)}, #{dc(colorPrimary)}) {
+    border-color: var(--hsl-main-color);
+
+    &:hover {
+      border-color: var(--hsl-hover-color);
+      background-color: var(--hsl-hover-color);
+    }
+  }
+
+  &#{dc(colorGreen)} {
+    border-color: var(--hsl-success-color);
+
+    &:hover {
+      border-color: hsl(from var(--hsl-success-color) h s l / 0.82);
+      background-color: hsl(from var(--hsl-success-color) h s l / 0.82);
+    }
+  }
+
+  &#{dc(colorRed)} {
+    background-color: transparent;
+    border-color: var(--hsl-danger-color);
+    color: var(--button-outline-brand-text);
+
+    &:hover {
+      border-color: hsl(from var(--hsl-danger-color) h s l / 0.82);
+      background-color: hsl(from var(--hsl-danger-color) h s l / 0.82);
+      color: var(--button-outline-brand-text);
+    }
+  }
+}
+
+#{dc(lookLink)} {
+  #{dc(contents)} {
+    background: none;
+  }
+
+  &:hover #{dc(contents)} {
+    text-decoration: underline;
+  }
+
+  &#{dc(colorBrand)},
+  &#{dc(colorRed)} {
+    color: var(--hsl-main-color);
+  }
+
+  &#{dc(colorRed)} {
+    color: var(--hsl-danger-color);
+  }
+}
+
+#{$themes-surface} #{dc(lookLink)}:is(#{dc(colorPrimary)}, #{dc(colorLink)}) {
+  color: var(--hsl-main-color);
+}
+
+// Modern Mana compound buttons (safe against generic .primary_/.secondary_ collision)
+#{dc-all(button, primary)} {
+  background: var(--hsl-main-color);
+  border-color: transparent;
+
+  &:hover,
+  &:active {
+    background: var(--hsl-hover-color);
+    border-color: transparent;
+  }
+}
+
+#{dc-all(button, secondary)} {
+  background: transparent;
+  border-color: var(--hsl-main-color);
+
+  &:hover,
+  &:active {
+    background: hsl(from var(--hsl-main-color) h s l / 0.14);
+    border-color: var(--hsl-hover-color);
+  }
+}
+
+#{dc-all(button, active)} {
+  background: var(--hsl-success-color);
+  border-color: transparent;
+
+  &:hover,
+  &:active {
+    background: hsl(from var(--hsl-success-color) h s l / 0.82);
+    border-color: transparent;
+  }
+}
+
+#{dc-all(button, critical-primary)} {
+  background: var(--hsl-danger-color);
+  border-color: transparent;
+
+  &:hover,
+  &:active {
+    background: hsl(from var(--hsl-danger-color) h s l / 0.82);
+    border-color: transparent;
+  }
+}
+
+#{dc-all(button, critical-secondary)} {
+  background: transparent;
+  border-color: var(--hsl-danger-color);
+  color: var(--control-critical-primary-text-default);
+
+  &:hover,
+  &:active {
+    background: hsl(from var(--hsl-danger-color) h s l / 0.14);
+    border-color: hsl(from var(--hsl-danger-color) h s l / 0.82);
+    color: var(--control-critical-primary-text-default);
+  }
+}
+
+// Inputs & search bars
+:is(.mana-text-inputs #{dc(wrapper)}, #{dc(wrapper)}:has(> #{dc(input)}, > textarea), #{dc(container)}:has(> #{dc(inner)} > #{dc(input)})) {
+  background: var(--hsl-input-shading);
+  border: 1px solid var(--hsl-input-border-shading);
+  transition: border-color var(--solunar-transition), box-shadow var(--solunar-transition);
+
+  &:not([data-read-only='true']):is(:focus-within, :has(input:focus, textarea:focus)) {
+    border-color: var(--hsl-main-color);
+    box-shadow: 0 0 0 2px hsl(from var(--hsl-main-color) h s l / 0.25);
+    outline: none;
+  }
+}
+
+:is(input, textarea)#{dc(input)}::placeholder {
+  color: var(--text-muted);
+}
+
+// Checkboxes, radios, switches, sliders & pagination
+#{dc(checkboxOption)}[data-selected] #{dc(checkboxIndicator)},
+#{dc(checkboxOption)}[data-selected]:hover:not([data-disabled]) #{dc(checkboxIndicator)} {
+  border-color: var(--hsl-main-color);
+  background-color: transparent;
+}
+
+#{dc(outerRadioBase)} {
+  stroke: var(--icon-strong);
+  stroke-width: 4;
+}
+
+:is(#{dc(radioGroupOption)}, #{dc(standaloneRadioIndicator)})[data-selected] :is(#{dc(outerRadioBase)}, #{dc(outerRadioFill)}),
+:is(#{dc(radioGroupOption)}, #{dc(standaloneRadioIndicator)})[data-selected]:not([data-disabled]):hover :is(#{dc(outerRadioBase)}, #{dc(outerRadioFill)}) {
+  fill: none;
+  stroke: var(--icon-strong);
+}
+
+#{dc(switchIndicator)}:not([style*='background-color: rgba(0, 0, 0, 0.12)']) {
+  background: var(--hsl-main-color) !important;
+}
+
+#{dc(slider)} {
+  :is(#{dc(bar)}, #{dc(markDash)}) {
+    background: var(--hsl-card-shading);
+  }
+
+  #{dc(barFill)} {
+    background: var(--hsl-main-color);
+  }
+
+  #{dc(grabber)} {
+    filter: drop-shadow(0 0 4px var(--hsl-main-color));
+  }
+}
+
+#{dc(pageButton)}:hover {
+  background: var(--background-mod-subtle);
+}
+
+#{dc(activeButton)},
+#{dc(activeButton)}:hover {
+  background: var(--hsl-main-color);
+}
+
+// Tabs & side section headers
+#{dc(top)} #{dc(item)} {
+  --selected-tab-item-color: var(--hsl-hover-color);
+
+  &#{dc(selected)} {
+    --selected-tab-item-color: var(--hsl-main-color);
+    color: var(--interactive-text-active);
+  }
+}
+
+:is(#{dc(topPill)}, #{dc(side)}) #{dc-all(themed, item)} {
+  &:hover:not(#{dc(disabled)}) {
+    background-color: var(--background-mod-subtle);
+  }
+
+  &#{dc(selected)},
+  &#{dc(selected)}:hover:not(#{dc(disabled)}) {
+    background-color: var(--hsl-main-color);
+  }
+}
+
+#{dc(side)} #{dc(header)} {
+  @include split-divider(var(--hsl-main-color), 2px, 5px);
+  color: var(--hsl-main-color);
+  justify-content: center;
+}

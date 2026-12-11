@@ -1,0 +1,586 @@
+@use 'core' as *;
+
+// Chat backdrop & scroller
+#{dc(chat)} {
+  background: transparent;
+
+  &[data-has-border='true'] {
+    border: none;
+  }
+
+  &#{dc(threadSidebarOpen)} {
+    border-bottom-right-radius: 0;
+  }
+}
+
+.theme-midnight #{dc(chat)} > #{dc(content)} {
+  border: none;
+}
+
+#{dc(chatContent)},
+#{dc(noChannel)} {
+  background: var(--solunar-shading-bg);
+}
+
+#{dc(chatGradientBase)} {
+  background: none;
+}
+
+#{dc(messagesWrapper)} {
+  #{dc(scrollerSpacer)} {
+    height: 20px;
+  }
+
+  #{dc(scroller)}::-webkit-scrollbar-track {
+    margin-bottom: 20px;
+  }
+}
+
+#{dc(chatContent)} > #{dc(wrapper)}:not(#{dc(channelTextArea)}),
+#{dc(chatContent)} #{dc(wrapper)}:has(> #{dc(attachment)}, > svg) {
+  background-color: transparent;
+}
+
+// Floating message hover toolbar
+#{dc(messageListItem)} :is(#{dc(popover)}, #{dc(wrapper)}:has(#{dc(button)})) {
+  @extend %glass-popout;
+}
+
+#{dc(chatHeaderBar)} {
+  background: transparent;
+
+  #{dc(role)} {
+    background: hsl(from var(--custom-role-label-color) h s l / 0.2);
+  }
+}
+
+// Chat composer
+#{dc(chatContent)} > #{dc(form)} {
+  margin-top: 4px;
+}
+
+#{dc(formWithLoadedChatInput)}::before {
+  content: none;
+}
+
+#{dc(channelTextArea)} {
+  background-color: var(--hsl-input-shading);
+  border: 1px solid var(--hsl-input-border-shading);
+  border-radius: var(--solunar-radius);
+  transition: border-color var(--solunar-transition), box-shadow var(--solunar-transition);
+
+  &:focus-within {
+    border-color: var(--hsl-main-color);
+    box-shadow: 0 0 0 2px hsl(from var(--hsl-main-color) h s l / 0.25);
+  }
+
+  #{dc(stackedBars)},
+  #{dc(channelAttachmentArea)},
+  #{dc(themedBackground)} {
+    background: transparent;
+  }
+
+  #{dc(upload)} {
+    @extend %glass-card;
+  }
+
+  #{dc(scrollableContainer)}::-webkit-scrollbar-thumb {
+    background-color: var(--hsl-main-color);
+  }
+}
+
+#{dc(threadSuggestionBar)} {
+  background: transparent;
+}
+
+#{dc(before_inlineCode)},
+#{dc(after_inlineCode)} {
+  background: hsl(from var(--hsl-card-shading) h s calc(100 - l) / calc(alpha * 0.5));
+}
+
+#{dc(channelTextArea)} #{dc(button)}:is(:focus, :focus-within, :hover) #{dc(activeButtonChild)},
+#{dc(activeButtonChild)} {
+  color: var(--icon-strong);
+}
+
+#{dc(toolbar)}:has(#{dc(buttons)}) {
+  @extend %glass-popout;
+
+  &::before {
+    border-top-color: var(--hsl-popout-shading);
+  }
+}
+
+// Call & voice stage
+#{dc(callContainer)} {
+  background: var(--solunar-shading-bg);
+  border: none;
+}
+
+:is(#{dc(callContainer)}, #{dc(channelChatWrapper)}) #{dc(wrapper)},
+#{dc(channelChatWrapper)} {
+  background: transparent;
+
+  &#{dc(minimum)} {
+    background: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.6));
+  }
+}
+
+#{dc(callContainer)} {
+  #{dc(pulseGradient)} {
+    display: none;
+  }
+
+  #{dc(clipsEnabledIndicator)} #{dc(badge)} {
+    background: var(--hsl-main-color) !important;
+  }
+
+  #{dc(participantsButton)},
+  #{dc(buttonSection)} {
+    @extend %glass-popout;
+    border-radius: 6px;
+  }
+
+  #{dc(colorable)}#{dc(disconnect)} {
+    background: var(--hsl-danger-color);
+  }
+}
+
+// Date & unread dividers
+#{dc(divider)} {
+  --divider-color: var(--hsl-main-color);
+
+  &#{dc(hasContent)} {
+    border-color: transparent;
+
+    #{dc(content)} {
+      @include split-divider(var(--background-mod-subtle), 1px, 10px);
+      flex: 1;
+      background: transparent;
+      font-weight: 700;
+    }
+
+    &#{dc(isUnread)} #{dc(content)} {
+      &::before,
+      &::after {
+        background: var(--divider-color);
+      }
+    }
+  }
+}
+
+// Messages, avatars, replies, codeblocks & mentions
+#{dc(avatar)}#{dc(clickable)} {
+  transition: transform 0.12s ease, opacity 0.2s ease;
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+#{dc(botTagRegular)} {
+  background: var(--hsl-main-color);
+  color: var(--text-strong);
+}
+
+#{dc(operations)} a {
+  color: var(--hsl-main-color);
+}
+
+#{dc(markup)} {
+  code {
+    background: var(--hsl-card-shading);
+
+    &.inline {
+      border: none;
+      background: hsl(from var(--hsl-card-shading) h s calc(100 - l) / calc(alpha * 0.5));
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  }
+
+  .hljs {
+    background: var(--hsl-card-shading);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+  }
+
+  #{dc(blockquoteContainer)} #{dc(blockquoteDivider)} {
+    border-radius: 0;
+  }
+
+  #{dc(wrapper)},
+  .mention {
+    background-color: var(--hsl-main-color);
+    color: var(--text-default);
+    border-radius: 5px;
+    padding: 0 4px;
+    transition: background-color var(--solunar-transition);
+
+    &:hover {
+      background-color: var(--hsl-hover-color);
+    }
+  }
+}
+
+#{dc(repliedMessageClickableSpine)} {
+  border-color: var(--hsl-main-color);
+
+  &:hover,
+  &#{dc(repliedMessageContentHovered)} {
+    border-color: var(--hsl-hover-color);
+  }
+}
+
+#{dc(repliedTextPreview)} {
+  color: var(--text-default);
+  opacity: 0.72;
+
+  #{dc(clickable)}:hover,
+  #{dc(repliedMessageClickableSpineHovered)} {
+    opacity: 1;
+  }
+}
+
+#{dc(messageSpine)}::before {
+  border-color: var(--hsl-main-color);
+}
+
+#{dc(executedCommand)} #{dc(appLauncherOnboardingCommandName)} {
+  color: var(--hsl-main-color);
+  background: transparent;
+
+  &:hover {
+    color: var(--hsl-hover-color);
+  }
+}
+
+#{dc(replying)},
+#{dc(mentioned)} {
+  --background-mentioned: hsl(from var(--hsl-main-color) h s l / 0.1);
+  --background-mentioned-hover: hsl(from var(--hsl-hover-color) h s l / 0.12);
+  background: var(--background-mentioned);
+
+  &::before {
+    background-color: var(--hsl-main-color);
+  }
+
+  &:hover,
+  #{dc(selected)} {
+    background: var(--background-mentioned-hover) !important;
+  }
+}
+
+#{dc(cozy)}#{dc(hasThread)}::after {
+  border-color: var(--hsl-main-color);
+}
+
+// Embeds, files, invites, code previews, voice messages, automod & polls
+#{dc(bumpBox)},
+#{dc(embedFull)},
+#{dc(guildInviteContainer)},
+#{dc(wrapperAudio)},
+#{dc(embedCard)},
+#{dc(embedCard)} #{dc(footerContainer)} {
+  @extend %glass-card;
+}
+
+#{dc(embedFull)} {
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+#{dc(hoverButtonGroup)} {
+  @extend %glass-popout;
+}
+
+#{dc(file)}:has(> #{dc(filenameLinkWrapper)}, > #{dc(progress)}) {
+  @extend %glass-card;
+}
+
+:is(#{dc(attachment)}, #{dc(upload)}, #{dc(file)}) #{dc(progress)} #{dc(fill)} {
+  background: var(--hsl-main-color);
+}
+
+#{dc(wrapper)}:has(> #{dc(guildInviteContainer)}) {
+  @extend %glass-card;
+
+  #{dc(statusOnline)} {
+    background: var(--hsl-online-color);
+  }
+
+  #{dc(statusOffline)} {
+    background: var(--hsl-offline-color);
+  }
+}
+
+#{dc(gifFavoriteButton)} {
+  @extend %glass-popout;
+  transform: translateY(-40px);
+}
+
+#{dc(audioControls)} {
+  background: transparent;
+}
+
+#{dc(textContainer)}:has(#{dc(codeView)}) {
+  @extend %glass-card;
+
+  + #{dc(footer)} {
+    @extend %glass-card;
+  }
+
+  #{dc(codeView)} {
+    background: transparent;
+  }
+}
+
+#{dc(languageSelector)} {
+  @extend %glass-popout;
+}
+
+#{dc(modalTextContainer)} {
+  background: transparent;
+  border: none;
+
+  ~ #{dc(modalContent)} #{dc(codeView)} {
+    background: transparent;
+  }
+}
+
+// Voice message player
+#{dc(container)}:has(> #{dc(playButtonContainer)}) {
+  @extend %glass-card;
+
+  #{dc(ripple)} {
+    background: var(--hsl-main-color);
+  }
+
+  &:not(#{dc(playing)}) #{dc(playButtonContainer)} {
+    background: var(--hsl-main-color);
+
+    &:is(:hover, :active) {
+      background: var(--hsl-hover-color);
+    }
+  }
+
+  &#{dc(playing)} #{dc(playIcon)} {
+    color: var(--hsl-main-color);
+  }
+}
+
+// Polls
+#{dc(container)}:has(#{dc(answer)}) {
+  @extend %glass-card;
+}
+
+#{dc(answerInner)} {
+  &#{dc(currentlyVoting)}#{dc(selected)} {
+    outline: 1px solid var(--hsl-main-color);
+  }
+
+  #{dc(checkbox)} {
+    border-width: 1px;
+  }
+
+  #{dc(checkboxSelected)} {
+    border: 1px solid var(--hsl-main-color);
+    background: transparent;
+  }
+
+  #{dc(radioForeground)} {
+    color: currentColor;
+  }
+}
+
+#{dc(votedStyles)} {
+  --custom-poll-style-vote-percentage: hsl(from var(--hsl-main-color) h s l / 0.22);
+  --custom-poll-style-border: var(--hsl-main-color);
+}
+
+#{dc(answerSelectionIcon)} path {
+  fill: var(--hsl-main-color);
+}
+
+// Navigation bars (New Messages / Jump to Present / Error)
+#{dc(newMessagesBar)} {
+  top: 6px;
+  right: 8px;
+  background: hsl(from var(--hsl-main-color) h s l / 0.92);
+  border-radius: 6px;
+  transition: transform 0.12s ease, background-color var(--solunar-transition);
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+#{dc(jumpToPresentBar)} {
+  @extend %glass-popout;
+  border-radius: 6px;
+}
+
+#{dc(messagesErrorBar)} {
+  background: var(--hsl-danger-color);
+  border: none;
+  border-radius: 6px;
+}
+
+// Unified Reactions (Chat + Forums)
+#{dc(reactions)} {
+  border-radius: 6px;
+
+  :is(#{dc(reaction)}, #{dc(reactionBtn)}) {
+    background: var(--hsl-card-shading);
+    border: 1px solid var(--glass-border);
+    transition: background-color var(--solunar-transition), border-color var(--solunar-transition);
+
+    &:hover {
+      background: hsl(from var(--hsl-hover-color) h s l / 0.16);
+      border-color: var(--hsl-hover-color);
+    }
+  }
+
+  #{dc(reactionMe)} {
+    background: hsl(from var(--hsl-main-color) h s l / 0.18);
+    border-color: var(--hsl-main-color);
+
+    #{dc(reactionCount)} {
+      color: var(--interactive-text-active);
+    }
+
+    &:hover {
+      border-color: var(--hsl-hover-color);
+    }
+  }
+}
+
+#{dc(reactionTooltip)} {
+  @extend %glass-popout;
+}
+
+#{dc(reactionEmojiDetailsClickable)} {
+  background: var(--hsl-main-color);
+
+  &:hover {
+    background: var(--hsl-hover-color);
+  }
+}
+
+#{dc(burstGlow)} {
+  border-radius: 6px;
+}
+
+// Threads & Forums
+#{dc(resizeHandle)} {
+  background: transparent;
+
+  + #{dc(container)} {
+    background: transparent;
+    border: none;
+    border-bottom-left-radius: 0;
+
+    &#{dc(floating)} {
+      @extend %glass-popout;
+    }
+  }
+}
+
+#{dc(container)}:has(#{dc(matchingPostsRow)}, > #{dc(headerWithMatchingPosts)}) {
+  background: var(--solunar-shading-subtle);
+
+  #{dc(header)}:has(#{dc(input)}) {
+    background: var(--hsl-input-shading);
+    border: 1px solid var(--hsl-input-border-shading);
+
+    #{dc(input)} {
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  #{dc(headerWithMatchingPosts)} {
+    border-bottom: none;
+    border-color: var(--hsl-main-color);
+  }
+
+  #{dc(matchingPostsRow)} {
+    background: var(--hsl-input-shading);
+    border: 1px solid var(--hsl-input-border-shading);
+    border-top-color: var(--glass-border);
+  }
+
+  #{dc(newPostsButton)} {
+    @extend %glass-popout;
+  }
+
+  #{dc(card)} {
+    @extend %glass-card;
+    border-radius: var(--solunar-radius);
+    transition: border-color var(--solunar-transition), background-color var(--solunar-transition);
+
+    &:hover {
+      border-color: var(--hsl-hover-color);
+    }
+
+    &#{dc(isOpen)} {
+      border-color: var(--hsl-main-color);
+    }
+  }
+
+  #{dc(loadingCard)} {
+    background: var(--hsl-card-shading);
+    animation: solunar-card-loading 1.5s infinite ease-in-out;
+  }
+
+  #{dc(pill)} {
+    background: var(--hsl-card-shading);
+    border-color: var(--hsl-main-color);
+    transition: background-color var(--solunar-transition), border-color var(--solunar-transition);
+
+    &#{dc(clickable)}:not(#{dc(disabled)}):hover {
+      border-color: var(--hsl-hover-color);
+    }
+
+    &#{dc(selected)} {
+      background: var(--hsl-main-color);
+      border-color: var(--hsl-main-color);
+      color: var(--interactive-text-active);
+
+      &:not(#{dc(disabled)}):hover {
+        background: var(--hsl-hover-color);
+        border-color: var(--hsl-hover-color);
+      }
+    }
+  }
+
+  #{dc(pinIcon)},
+  #{dc(countContainer)},
+  #{dc(iconWrapper)} {
+    background-color: var(--hsl-main-color);
+  }
+}
+
+// Search results panel
+#{dc(searchResultsWrap)} {
+  background: var(--solunar-shading-subtle);
+  border-left: 1px solid var(--glass-border);
+
+  #{dc(searchHeader)} {
+    background: var(--solunar-shading-bg);
+  }
+
+  #{dc(searchResult)} {
+    @extend %glass-card;
+
+    #{dc(button)} {
+      background: var(--hsl-main-color);
+
+      &:hover {
+        background: var(--hsl-hover-color);
+        color: var(--interactive-text-active);
+      }
+    }
+  }
+}

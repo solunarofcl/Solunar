@@ -1,0 +1,215 @@
+@use 'core' as *;
+
+// Frosted glass layout for User / Channel / Guild Settings
+#{dc(standardSidebarView)} {
+  background: transparent;
+
+  #{dc(sidebarRegionScroller)} {
+    background: var(--solunar-shading-subtle);
+    border-right: 1px solid var(--glass-border);
+    padding: 20px 8px 60px 20px;
+    backdrop-filter: blur(var(--glass-blur));
+  }
+
+  #{dc(contentRegion)} {
+    background: var(--solunar-shading-bg);
+    backdrop-filter: blur(var(--glass-blur));
+  }
+
+  #{dc(contentRegionScroller)} {
+    background: transparent;
+  }
+
+  #{dc(contentColumnDefault)} {
+    padding-top: 50px;
+  }
+
+  #{dc(sidebar)} {
+    background: none;
+  }
+
+  #{dc(fixedContent)}::after {
+    display: none;
+  }
+
+  #{dc(sectionLabel)} {
+    @include split-divider(var(--hsl-main-color), 2px, 5px);
+    justify-content: center;
+
+    #{dc(label)} {
+      color: var(--hsl-main-color) !important;
+      margin: 0 4px;
+    }
+  }
+
+  #{dc(item)}:hover {
+    background: var(--background-mod-subtle);
+  }
+
+  #{dc(item)}#{dc(active)} {
+    background: var(--hsl-main-color);
+  }
+}
+
+// Cards & modifiers
+#{dc(cardPrimary)} {
+  --__card-background-color: var(--hsl-card-shading);
+  --__card-border-color: var(--glass-border);
+  @extend %glass-card;
+}
+
+#{dc(backgroundModifierContainer)} {
+  @extend %glass-card;
+  transition: border-color var(--solunar-transition), background-color var(--solunar-transition);
+
+  &#{dc(selected)} {
+    border-color: var(--hsl-main-color);
+
+    &#{dc(statusGreen)} {
+      border-color: var(--status-positive);
+    }
+    &#{dc(statusYellow)} {
+      border-color: var(--status-warning);
+    }
+    &#{dc(statusOrange)} {
+      border-color: var(--orange-360);
+    }
+    &#{dc(statusRed)} {
+      border-color: var(--status-danger);
+    }
+  }
+}
+
+#{dc(collapseable)} {
+  &,
+  &:active {
+    @extend %glass-card;
+  }
+}
+
+#{dc(customColorPicker)} {
+  @extend %glass-popout;
+}
+
+// User account, profiles, devices, connections, billing & voice
+#{dc(accountProfileCard)} {
+  @extend %glass-card;
+}
+
+#{dc(authedAppV2)},
+#{dc(expandedInfo)},
+#{dc(metadataContainer)},
+#{dc(soundButtonSettingContainer)},
+#{dc(cameraWrapper)},
+#{dc(defaultKeybindGroup)} {
+  @extend %glass-card-subtle;
+}
+
+:is(#{dc(accountButtonInner)}, #{dc(accountBtnInner)}) {
+  background-color: var(--background-mod-subtle);
+  border: 1px solid var(--glass-border);
+  transition: border-color var(--solunar-transition);
+
+  &:hover {
+    border-color: var(--hsl-main-color);
+  }
+}
+
+#{dc(sessionIcon)} {
+  background: var(--hsl-main-color);
+  color: var(--text-strong);
+}
+
+:is(#{dc(decorationGridItem)}, #{dc(effectGridItem)}, #{dc(inventoryControlsButton)}) {
+  background: var(--background-mod-subtle);
+
+  &#{dc(selected)} {
+    box-shadow: inset 0 0 0 2px var(--hsl-main-color);
+  }
+}
+
+#{dc(paymentPane)},
+#{dc(boostContainer)},
+#{dc(guildContainer)},
+#{dc(giftCard)},
+#{dc(detailsBlock)},
+#{dc(notDetected)} {
+  @extend %glass-card;
+}
+
+#{dc(nowPlaying)} {
+  background: hsl(from var(--hsl-success-color) h s l / 0.82);
+}
+
+#{dc(addGamePopout)} {
+  @extend %glass-popout;
+}
+
+#{dc(selectionCircle)} {
+  box-shadow: inset 0 0 0 4px var(--hsl-main-color);
+}
+
+#{dc(checkmark)} {
+  color: var(--hsl-main-color);
+}
+
+#{dc(backgroundOptionRing)} {
+  border: 2px solid var(--hsl-main-color);
+}
+
+// Channel permissions & Guild settings
+#{dc(settingCard)} {
+  @extend %glass-card;
+}
+
+#{dc(createOverwritePopout)} {
+  @extend %glass-popout;
+}
+
+#{dc(group)}:has(> #{dc(allow)}) {
+  border-color: var(--background-mod-subtle);
+
+  #{dc(item)} {
+    background: var(--hsl-card-shading);
+    cursor: pointer;
+
+    &#{dc(selected)} {
+      background-color: hsl(from var(--hsl-main-color) h s l / 0.4);
+    }
+  }
+
+  #{dc(deny)} {
+    color: var(--hsl-danger-color);
+
+    &#{dc(selected)} {
+      background-color: hsl(from var(--hsl-danger-color) h s l / 0.6);
+    }
+  }
+
+  #{dc(allow)} {
+    color: var(--hsl-success-color);
+
+    &#{dc(selected)} {
+      background-color: hsl(from var(--hsl-success-color) h s l / 0.6);
+    }
+  }
+}
+
+#{dc(auditLog)},
+#{dc(safetyChecklist)},
+#{dc(simpleItemWrapper)},
+#{dc(editCard)},
+#{dc(featureCard)},
+#{dc(descriptionBox)},
+#{dc(analyticsCard)},
+#{dc(scrollerContainer)}:has(> div > #{dc(bannedUser)}) {
+  @extend %glass-card;
+}
+
+#{dc(stickyHeaderElevated)} {
+  @extend %glass-popout;
+}
+
+#{dc(standardSidebarView)} #{dc(flowerStar)} path {
+  fill: var(--hsl-main-color);
+}

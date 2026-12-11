@@ -1,0 +1,190 @@
+@use 'core' as *;
+
+$solunar-mark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%20stroke%3D%27%23e3e3e3%27%20stroke-width%3D%271.75%27%20stroke-dasharray%3D%272.5%202.5%27/%3E%3Cpath%20d%3D%27M14.5%205.8A6.5%206.5%200%201%200%2018.2%2014.5%205.2%205.2%200%200%201%2014.5%205.8Z%27%20fill%3D%27%23e3e3e3%27/%3E%3C/svg%3E");
+
+// Transparent document & app roots so wallpaper layers show cleanly
+:is(html, body, #{dc-where(appMount)}) {
+  background: none;
+}
+
+#{dc(appMount)} > #{dc(app)} {
+  background: var(--hsl-background-shading);
+  color: transparent;
+}
+
+#{dc(bg)} + #{dc(app)} {
+  background: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.1));
+}
+
+// Wallpaper layer promoted onto its own GPU compositor layer to eliminate scroll repaint cost
+#{dc(bg)} {
+  background: var(--background-image) var(--background-position) / var(--background-size) no-repeat;
+  background-attachment: var(--background-attachment);
+  filter: var(--background-filter);
+  pointer-events: none;
+  transform: translateZ(0);
+  z-index: -1;
+}
+
+// Loading & crash views
+#{dc(container)}:has(> #{dc(wanderingCubes)}, > svg #{dc(path)}) {
+  background: var(--hsl-background-shading);
+}
+
+#{dc(wanderingCubes)} #{dc(item)} {
+  background: var(--hsl-main-color);
+}
+
+svg #{dc(path)} {
+  stroke: var(--hsl-main-color);
+}
+
+#{dc(app)} > #{dc(wrapper)}:not(#{dc(layers)}) {
+  background: var(--hsl-background-shading);
+}
+
+// Typography, selection & focus
+body,
+button,
+input,
+select,
+textarea,
+::placeholder {
+  font-family: var(--main-font);
+}
+
+code {
+  font-family: var(--code-font);
+}
+
+::selection {
+  background: var(--hsl-main-color);
+  color: var(--text-default);
+}
+
+.focus-rings-ring {
+  box-shadow: 0 0 0 3px var(--focus-color);
+}
+
+// Window titlebar & Solunar eclipse crest watermark
+#{dc(bar)}:has(> #{dc(leading)}) {
+  background-color: transparent;
+  padding-left: 0;
+}
+
+#{dc(bar)} > #{dc(leading)} {
+  gap: 0;
+  margin: 0 6px;
+}
+
+#{$themes-surface}:not(.platform-osx) #{dc(bar)} > #{dc(leading)}::before,
+#{dc(standardSidebarView)} #{dc(info)}::after {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: #{$solunar-mark} center / contain no-repeat;
+}
+
+#{$themes-surface}:not(.platform-osx) #{dc(bar)} > #{dc(leading)}::before {
+  position: static;
+  margin-left: 10px;
+  order: 2;
+  filter: drop-shadow(0 0 6px var(--hsl-main-color));
+  transition: filter var(--solunar-transition), transform var(--solunar-transition);
+}
+
+#{$themes-surface}:not(.platform-osx) #{dc(bar)} > #{dc(leading)}:hover::before {
+  filter: drop-shadow(0 0 10px var(--hsl-hover-color));
+  transform: rotate(15deg);
+}
+
+#{dc(standardSidebarView)} #{dc(info)}::after {
+  margin-top: 4px;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 4px var(--hsl-main-color));
+}
+
+// Scrollbars
+#{dc-any(auto, thin)}::-webkit-scrollbar-thumb {
+  background-color: hsl(from var(--hsl-main-color) h s l / 0.55);
+  border: 3px solid transparent;
+  border-radius: 7px;
+  background-clip: content-box;
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:active {
+    background-color: var(--hsl-hover-color);
+  }
+}
+
+#{dc-any(auto, thin)}::-webkit-scrollbar-track {
+  background: transparent;
+  border: 3px solid transparent;
+  border-radius: 7px;
+}
+
+#{dc(auto)}::-webkit-scrollbar {
+  width: 12px;
+}
+
+#{dc(thin)}::-webkit-scrollbar {
+  width: 8px;
+}
+
+// Notices, badges, media scrubbers & login screen
+#{dc(notice)} {
+  border-radius: 6px;
+
+  &#{dc(colorBrand)} {
+    --custom-notice-background: hsl(from var(--hsl-main-color) h s l / 0.85);
+  }
+
+  &#{dc(colorDanger)} {
+    --custom-notice-background: hsl(from var(--hsl-danger-color) h s l / 0.85);
+  }
+
+  &#{dc(colorStreamerMode)} {
+    --custom-notice-background: hsl(from var(--hsl-streaming-color) h s l / 0.85);
+  }
+
+  &:has(> #{dc(button)}) {
+    background: hsl(from var(--hsl-main-color) h s l / 0.85);
+
+    > #{dc(button)}:hover {
+      background: transparent;
+    }
+  }
+}
+
+#{dc(numberBadge)} {
+  background: var(--hsl-main-color) !important;
+  color: var(--text-strong);
+}
+
+#{dc(mediaBarProgress)} {
+  &,
+  &::before,
+  &::after {
+    background: var(--hsl-main-color);
+  }
+}
+
+#{dc(mediaBarGrabber)},
+#{dc(mediaBarInteraction)}:hover #{dc(mediaBarGrabber)},
+#{dc(mediaBarInteractionDragging)} #{dc(mediaBarGrabber)} {
+  background: var(--hsl-main-color);
+}
+
+#{dc(authBox)} {
+  @extend %glass-modal;
+
+  #{dc(list)} {
+    background-color: var(--background-mod-subtle);
+  }
+
+  #{dc(pillIconOnline)} {
+    background: var(--hsl-online-color);
+  }
+}

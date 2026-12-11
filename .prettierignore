@@ -5,6 +5,3 @@ node_modules/
 /*.md
 public/
 test/
-
-# Breaks something
-_tags.scss

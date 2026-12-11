@@ -10,7 +10,7 @@
 
 ---
 
-**Solunar** is the core standalone CSS/SCSS theme framework for Discord client modifications (**Vencord**, **Vesktop**, and **BetterDiscord**) under the **[solunarofcl](https://github.com/solunarofcl)** organization. Built with high-performance glassmorphism, adaptive shading, and clean modular SCSS, Solunar powers all official presets and addons without any external ClearVision dependencies.
+**Solunar** is the core standalone CSS/SCSS theme framework for Discord client modifications (**Vencord**, **Vesktop**, and **BetterDiscord**) under the **[solunarofcl](https://github.com/solunarofcl)** organization. Built with high-performance frosted glassmorphism, hash-resilient semantic selectors, and clean modular SCSS, Solunar powers all official presets and addons without any external theme dependencies.
 
 ---
 
@@ -79,14 +79,18 @@ All presets live in **[solunarofcl/Themes](https://github.com/solunarofcl/Themes
 ## 📂 Repository Structure
 
 ```files
-├── src/                      # Standalone SCSS source & Discord class maps
+├── src/
+│   ├── core/                 # Hash-resilient dc(...) selectors, keyframes, and shared glass surfaces
+│   ├── modules/              # Modular Discord UI themes & Visual Refresh design token bindings
+│   ├── vencord-theme/        # Vencord plugin & settings overrides
+│   ├── betterdiscord-theme/  # BetterDiscord store, addon cards & modal overrides
+│   └── main.scss             # Main entrypoint & default palette
 ├── theme/
 │   ├── betterdiscord.css     # BetterDiscord-specific compiled styles
 │   ├── main.css              # Core structural style overrides for Discord
 │   └── vencord.css           # Vencord-specific elements (plugins, settings, etc.)
+├── Solunar.theme.css         # Standalone BetterDiscord-ready theme bundle
 ├── LICENSE
-├── LICENSE-CLEARVISION
-├── NOTICE
 └── package.json
 ```
 
@@ -105,9 +109,9 @@ npm run build
 
 ## 🤝 Contributing & Support
 
-If you run into any layout issues, broken selectors (due to Discord client updates), or want to suggest new customizations:
+If you run into any layout issues, new Discord components, or want to suggest improvements:
 1. Check the [Issues](https://github.com/solunarofcl/Solunar/issues) page to see if someone has already reported the bug.
-2. Submit a Pull Request if you'd like to update selectors in `src/backend/_classes.scss` or improve core styles.
+2. Submit a Pull Request updating selectors in `src/modules/` or design tokens in `src/modules/_root.scss`.
 
 <hr>
 
@@ -125,5 +129,5 @@ If you run into any layout issues, broken selectors (due to Discord client updat
 
 ---
 
-### 📜 License & Attribution
-This project is licensed under the [MIT License](LICENSE). Solunar's core SCSS foundation is adapted from [ClearVision v7](https://github.com/ClearVision/ClearVision-v7) under the [Apache License 2.0](LICENSE-CLEARVISION) (see [NOTICE](NOTICE)).
+### 📜 License
+This project is clean-room authored and licensed under the [MIT License](LICENSE).

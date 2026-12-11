@@ -1,0 +1,203 @@
+@use 'core' as *;
+
+// Friends & Active Now
+#{dc(tabBody)} {
+  background: none;
+
+  > #{dc(container)} {
+    background: none;
+    border: none;
+  }
+
+  #{dc(peopleColumn)} {
+    background: var(--solunar-shading-bg);
+  }
+
+  #{dc(nowPlayingColumn)} {
+    background: none;
+
+    > #{dc(container)} {
+      background: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.2));
+    }
+
+    #{dc(scroller)} {
+      border: none;
+    }
+
+    #{dc(outer)} {
+      @extend %glass-card;
+    }
+  }
+}
+
+#{dc(blockedIgnoredSettingsNotice)} {
+  @extend %glass-card;
+  border-color: var(--hsl-main-color);
+}
+
+#{dc(actionButton)} {
+  background-color: var(--hsl-card-shading);
+  transition: background-color var(--solunar-transition), color var(--solunar-transition);
+
+  &#{dc(highlight)} {
+    background-color: var(--hsl-card-shading);
+    color: var(--icon-strong);
+  }
+
+  &:hover {
+    background: var(--hsl-hover-color);
+  }
+
+  &#{dc(actionAccept)} {
+    color: var(--hsl-success-color);
+
+    &:hover {
+      background: var(--hsl-success-color);
+      color: var(--icon-strong);
+    }
+  }
+
+  &#{dc(actionDeny)} {
+    color: var(--hsl-danger-color);
+
+    &:hover {
+      background: var(--hsl-danger-color);
+      color: var(--icon-strong);
+    }
+  }
+}
+
+#{dc(tabBar)} #{dc(addFriend)} {
+  background-color: transparent !important;
+  color: var(--text-subtle);
+  border: none;
+
+  &:hover {
+    background-color: var(--background-mod-subtle) !important;
+  }
+
+  &[aria-selected='true'] {
+    background-color: var(--hsl-main-color) !important;
+    color: var(--text-strong);
+  }
+}
+
+#{dc(addFriendInputWrapper)} {
+  background: var(--hsl-input-shading);
+  border: 1px solid var(--hsl-input-border-shading);
+  transition: border-color var(--solunar-transition), box-shadow var(--solunar-transition);
+
+  &:focus-within {
+    border-color: var(--hsl-main-color);
+    box-shadow: 0 0 0 2px hsl(from var(--hsl-main-color) h s l / 0.25);
+  }
+
+  #{dc(input)} {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+#{dc(emptyCard)} {
+  @extend %glass-card;
+}
+
+// Members management page
+#{dc(page)}:has(#{dc(mainTableContainer)}) {
+  background: transparent !important;
+}
+
+#{dc(mainTableContainer)} {
+  @extend %glass-card;
+}
+
+#{dc(newMembersNotice)} {
+  background: var(--hsl-main-color);
+
+  &:hover {
+    background: var(--hsl-hover-color);
+  }
+}
+
+// Browse Channels, Customize & Server Guide
+#{dc(channelRow)} {
+  @extend %glass-card;
+  margin-bottom: 8px;
+  border-radius: var(--solunar-radius);
+  transition: border-color var(--solunar-transition);
+
+  &:hover:not(#{dc(disabled)}) {
+    border-color: var(--hsl-main-color);
+  }
+}
+
+#{dc(optionButtonWrapper)} {
+  @extend %glass-card;
+  transition: border-color var(--solunar-transition);
+
+  &:hover {
+    border-color: var(--hsl-hover-color);
+  }
+
+  &#{dc(selected)} {
+    border-color: var(--hsl-main-color);
+  }
+}
+
+#{dc(profileCard)},
+#{dc(emptyPage)} {
+  background-color: transparent;
+}
+
+#{dc(profileCard)} {
+  @extend %glass-card;
+}
+
+#{dc(homeWrapper)} {
+  background: transparent;
+  border: none;
+}
+
+// Discover & Shop & Quests & Nitro
+#{dc(iconMask)} {
+  background: var(--hsl-card-shading);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin-left: 8px;
+}
+
+#{dc(presenceCountDot)} {
+  background: var(--hsl-online-color);
+}
+
+#{dc(applicationStore)},
+#{dc(shopContainer)} {
+  background: transparent;
+}
+
+#{dc(shop)} {
+  background: var(--solunar-shading-bg);
+}
+
+#{dc(productCardContainer)} {
+  @extend %glass-card;
+  transition: border-color var(--solunar-transition), transform var(--solunar-transition);
+
+  &:hover {
+    border-color: var(--hsl-main-color);
+  }
+}
+
+#{dc(orbWalletContainer)} {
+  @extend %glass-popout;
+}
+
+.full-motion :is(#{dc(pulseAnimation)}, #{dc(skeletonFeaturedBlock)}) {
+  animation: solunar-card-loading 1.5s infinite ease-in-out;
+}
+
+#{dc(guildSidebar)}:has(+ #{dc(header)}) {
+  background: none;
+}

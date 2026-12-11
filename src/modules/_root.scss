@@ -1,0 +1,94 @@
+@use 'core' as *;
+
+/// Runtime HSL-derived variables & Visual Refresh surface token bindings.
+#{$themes-all},
+#{$themes-all}#{$themes-surface} {
+  --text-default: hsl(from var(--normal-text) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --text-muted: hsl(from var(--muted-text) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --text-link: var(--hsl-main-color);
+  --text-brand: var(--hsl-main-color);
+  --text-feedback-positive: var(--hsl-success-color);
+  --text-feedback-critical: var(--hsl-danger-color);
+  --status-speaking: var(--hsl-main-color);
+  --focus-primary: var(--hsl-focus-color);
+
+  --hsl-background-shading: hsl(from var(--background-shading) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-card-shading: hsl(from var(--card-shading) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-popout-shading: hsl(from var(--popout-shading) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-modal-shading: hsl(from var(--modal-shading) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-input-shading: hsl(from var(--input-shading) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-input-border-shading: hsl(from var(--hsl-input-shading) h s l / 0.14);
+
+  --solunar-shading-bg: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.4));
+  --solunar-shading-panel: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.25));
+  --solunar-shading-subtle: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.3));
+  --solunar-shading-chrome: hsl(from var(--hsl-background-shading) h s l / calc(var(--background-shading-percent) * 0.52));
+
+  --glass-border: var(--border-color, hsl(from var(--normal-text) h s l / 0.11));
+  --glass-border-hover: hsl(from var(--hsl-main-color) h s l / 0.55);
+  --glass-highlight: hsl(from var(--normal-text) h s l / 0.06);
+  --glass-shadow: 0 12px 32px rgb(0 0 0 / 0.38), 0 0 0 1px var(--glass-border);
+  --glass-shadow-sm: 0 4px 16px rgb(0 0 0 / 0.24), 0 0 0 1px var(--glass-border);
+
+  // Visual Refresh base & elevated token bindings
+  --app-frame-background: transparent;
+  --bg-base-primary: transparent;
+  --bg-base-secondary: transparent;
+  --bg-base-tertiary: transparent;
+  --background-base-lowest: transparent;
+  --background-base-lower: var(--solunar-shading-panel);
+  --background-base-low: var(--hsl-card-shading);
+  --background-surface-high: var(--hsl-card-shading);
+  --background-surface-higher: var(--hsl-popout-shading);
+  --background-surface-highest: var(--hsl-popout-shading);
+  --bg-surface-overlay: var(--hsl-popout-shading);
+  --bg-surface-raised: var(--hsl-card-shading);
+  --background-floating: var(--hsl-popout-shading);
+  --chat-background-default: var(--solunar-shading-bg);
+  --card-primary-bg: var(--hsl-card-shading);
+  --card-secondary-bg: var(--hsl-card-shading);
+  --modal-background: var(--hsl-modal-shading);
+  --modal-footer-background: transparent;
+  --autocomplete-bg: var(--hsl-popout-shading);
+  --input-background: var(--hsl-input-shading);
+  --input-border: var(--hsl-input-border-shading);
+  --channeltextarea-background: var(--hsl-input-shading);
+  --activity-card-background: var(--hsl-card-shading);
+  --scrollbar-auto-thumb: var(--hsl-main-color);
+  --scrollbar-thin-thumb: var(--hsl-main-color);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-thin-track: transparent;
+  --badge-primary-background: var(--hsl-main-color);
+  --badge-primary-border: var(--hsl-main-color);
+  --badge-primary-text: var(--text-strong);
+}
+
+:root {
+  --hsl-main-color: hsl(from var(--main-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-hover-color: hsl(from var(--hover-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-success-color: hsl(from var(--success-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-warning-color: hsl(from var(--warning-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-danger-color: hsl(from var(--danger-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-info-color: hsl(from var(--info-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-online-color: hsl(from var(--online-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-idle-color: hsl(from var(--idle-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-dnd-color: hsl(from var(--dnd-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-streaming-color: hsl(from var(--streaming-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-offline-color: hsl(from var(--offline-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+  --hsl-focus-color: hsl(from var(--focus-color) h calc(var(--saturation-factor, 1) * s) l / alpha);
+
+  --hsl-channel-normal: var(--channel-normal, var(--channels-default));
+  --hsl-channel-muted: var(--channel-muted, var(--text-muted));
+  --hsl-channel-hover: var(--channel-hover, var(--channels-default));
+  --hsl-channel-selected: var(--channel-selected, var(--text-strong));
+  --hsl-channel-selected-bg: var(--channel-selected-bg);
+  --hsl-channel-unread: var(--channel-unread);
+  --hsl-channel-unread-hover: var(--channel-unread-hover);
+
+  --font-primary: var(--main-font);
+  --font-display: var(--main-font);
+  --font-code: var(--code-font);
+  --glass-blur: 12px;
+  --solunar-radius: 8px;
+  --solunar-transition: 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}

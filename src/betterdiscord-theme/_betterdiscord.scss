@@ -1,80 +1,58 @@
-@use 'backend' as *;
+@use 'core' as *;
 
-// settings
-#{c(main visualRefresh)} {
-  // addon/theme stores
-  #{c(bd addonStore)} {
-    background: cv('shading.card');
-    border: 1px solid transparent;
+.visual-refresh {
+  .bd-store-card,
+  .bd-addon-store-card,
+  .bd-addon-card {
+    @include glass-card;
+    transition: border-color var(--solunar-transition), background-color var(--solunar-transition);
+
     &:hover {
-      background: cv('shading.card');
+      background: var(--hsl-card-shading);
+      border-color: var(--hsl-main-color);
       box-shadow: none;
-      border-color: cv('color.main');
     }
   }
-  // Inside addon store
-  #{c(bd addonStoreCard)} {
-    background: cv('shading.card');
-    border: 1px solid transparent;
-    &:hover {
-      background: cv('shading.card');
-      box-shadow: none;
-      border-color: cv('color.main');
-    }
-    #{c(bd addonStoreTag)} {
-      background: transparent;
-      border: 1px solid cv('color.main');
-    }
+
+  .bd-addon-store-card .bd-addon-store-card-tag {
+    background: transparent;
+    border: 1px solid var(--hsl-main-color);
   }
-  // actual addons
-  #{c(bd addonCard)} {
-    background: cv('shading.card');
-    border: 2px solid transparent;
-    &:hover {
-      background: cv('shading.card');
-      border-color: cv('color.main');
-    }
+
+  .bd-addon-header {
+    background: var(--hsl-card-shading);
   }
-  #{c(bd addonHeader)} {
-    background: cv('shading.card');
+
+  .bd-notification {
+    @include glass-popout(var(--hsl-card-shading));
   }
-  // notifications
-  #{c(bd notification)} {
-    background: cv('shading.card');
-  }
-  #{c(bd notificationFooter)} {
+
+  .bd-notification-footer,
+  .bd-modal-footer {
     background: transparent;
   }
-  // modals
-  #{c(bd modal)} {
-    background: cv('shading.card');
-    border: 2px solid cv('color.main');
+
+  .bd-modal-root {
+    @include glass-popout(var(--hsl-modal-shading), var(--hsl-main-color));
   }
-  #{c(bd modalFooter)} {
-    background: transparent;
-  }
-  // new buttons for some reason
-  #{c(bd buttonFilled)} {
-    &#{c(bd buttonPrimary)} {
-      border-radius: 4px;
-      background: cv('color.main');
+
+  .bd-button-filled.bd-button-color-primary {
+    border-radius: 6px;
+    background: var(--hsl-main-color);
+    border-color: transparent;
+
+    &:hover,
+    &:active {
+      background: var(--hsl-hover-color);
       border-color: transparent;
-      &:hover,
-      &:active {
-        background: cv('color.hover');
-        border-color: transparent;
-      }
     }
   }
-  #{c(bd addonErrorIcon)} {
-    background: cv('color.main');
+
+  .bd-addon-error-icon {
+    background: var(--hsl-main-color);
   }
-  #{c(bd addonError)} {
-    border: 1px solid cv('color.main');
+
+  .bd-addon-error {
+    border: 1px solid var(--hsl-main-color);
   }
 }
-
-
-
-
-// NEW BUTTON CLASSES

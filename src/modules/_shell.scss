@@ -1,0 +1,493 @@
+@use 'core' as *;
+
+// Guild rail
+.keyboard-mode #{dc(focusStroke)} {
+  stroke: var(--focus-color);
+  stroke-width: 4px;
+}
+
+#{dc(guilds)},
+#{dc(wrapper)}:has(> #{dc(tree)}) {
+  margin-bottom: var(--custom-app-panels-height);
+  background: transparent;
+  padding-top: 10px;
+}
+
+#{dc(guilds)} {
+  #{dc(pill)} {
+    bottom: 0;
+  }
+
+  #{dc(listItem)} #{dc(pill)} #{dc(item)} {
+    box-shadow: 0 0 4px 1px var(--hsl-main-color);
+  }
+
+  #{dc(tutorialContainer)} {
+    #{dc(childWrapper)} {
+      background-color: var(--hsl-card-shading);
+      transition: background-color var(--solunar-transition);
+
+      > svg {
+        width: 100%;
+        height: 100%;
+        background: var(--home-icon) center / var(--home-size) no-repeat;
+      }
+
+      path {
+        display: none;
+      }
+    }
+
+    #{dc(wrapper)}:hover #{dc(childWrapper)} {
+      background-color: var(--hsl-hover-color);
+    }
+
+    #{dc-all(wrapper, selected)} #{dc(childWrapper)} {
+      background-color: var(--hsl-main-color);
+    }
+  }
+
+  // Folder / icon fallback containers inside server rail
+  #{dc(blobContainer)} #{dc(icon)} {
+    background-color: var(--hsl-card-shading);
+  }
+
+  #{dc(mention)} {
+    background: var(--hsl-main-color);
+    border-radius: 5px;
+
+    &:active {
+      background: var(--hsl-main-color);
+    }
+  }
+
+  #{dc(iconBadge)} {
+    background: var(--hsl-popout-shading);
+
+    &#{dc(isCurrentUserConnected)} {
+      background: var(--hsl-main-color);
+    }
+  }
+}
+
+#{dc(circleIconButton)} {
+  background-color: var(--hsl-card-shading);
+  transition: background-color var(--solunar-transition), color var(--solunar-transition);
+
+  &:hover:not(#{dc(disabled)}) {
+    background: var(--hsl-hover-color);
+  }
+
+  &#{dc(selected)} {
+    background: var(--hsl-main-color);
+  }
+}
+
+// Sidebar frame
+#{dc(sidebar)}:has(#{dc(sidebarList)}, #{dc(privateChannels)}, #{dc(panels)}) {
+  background: transparent;
+
+  &::after {
+    display: none;
+  }
+}
+
+#{dc(sidebarList)} {
+  border-top-left-radius: 10px;
+  border: none;
+  border-right: 1px solid var(--glass-border);
+  backdrop-filter: none;
+
+  > nav#{dc(container)} {
+    background: var(--solunar-shading-panel);
+  }
+
+  #{dc(animatedContainer)} {
+    background-color: transparent;
+    border: none;
+  }
+
+  // Category headers with animated split dividers
+  #{dc(wrapperCommon)} {
+    #{dc(mainContent)} #{dc(name)} {
+      flex: 1;
+    }
+
+    #{dc(name)} {
+      @include split-divider(var(--hsl-main-color), 2px, 5px, true);
+      justify-content: center;
+      color: var(--hsl-main-color);
+      font-weight: 700;
+    }
+
+    #{dc(children)} {
+      margin-left: 6px;
+    }
+
+    #{dc(addButtonIcon)} {
+      color: var(--hsl-main-color);
+      transition: color var(--solunar-transition);
+    }
+
+    #{dc(icon)} {
+      display: none;
+    }
+  }
+
+  #{dc(collapsed)} #{dc(name)} {
+    &::before,
+    &::after {
+      flex-grow: 0;
+    }
+  }
+
+  #{dc-all(wrapper, muted)} :is(#{dc(name)}, #{dc(addButtonIcon)}) {
+    color: var(--hsl-main-color);
+    opacity: 0.5;
+  }
+
+  #{dc(wrapper)}:has(> #{dc(mainContent)}):hover {
+    #{dc(name)} {
+      color: var(--hsl-hover-color);
+
+      &::before {
+        background: linear-gradient(to left, var(--hsl-hover-color) 50%, transparent);
+      }
+
+      &::after {
+        background: linear-gradient(to right, var(--hsl-hover-color) 50%, transparent);
+      }
+    }
+
+    #{dc(addButtonIcon)} {
+      color: var(--hsl-hover-color);
+    }
+  }
+
+  // Channel items & state transitions
+  #{dc(unread)} {
+    box-shadow: 0 0 6px 1px var(--hsl-main-color);
+  }
+
+  #{dc(bar)}:is(:has(> #{dc(barText)}), :has(> #{dc(text)})) {
+    background-color: var(--hsl-main-color);
+    border-color: var(--hsl-main-color);
+  }
+
+  :is(#{dc(barText)}, #{dc(unreadIcon)}, #{dc(bar)} > #{dc(text)}, #{dc(bar)} > #{dc(icon)}) {
+    color: var(--text-strong) !important;
+  }
+
+  #{dc(spineBorder)} {
+    background-color: var(--hsl-main-color);
+  }
+
+  #{dc(spine)} {
+    color: var(--hsl-main-color);
+  }
+
+  #{dc(link)} {
+    position: relative;
+    margin-left: 4px;
+    transition: background-color var(--solunar-transition);
+
+    &::before {
+      top: 0;
+      right: 100%;
+      bottom: 0;
+      left: 0;
+      z-index: -1;
+      border-radius: 4px;
+      transition: right var(--solunar-transition), background-color var(--solunar-transition);
+    }
+
+    #{dc(icon)} {
+      width: 18px;
+      height: 18px;
+      margin-right: 3px;
+      color: var(--hsl-channel-normal);
+      transition: color var(--solunar-transition), filter var(--solunar-transition);
+    }
+
+    #{dc(name)} {
+      color: var(--hsl-channel-normal);
+      transition: color var(--solunar-transition), text-shadow var(--solunar-transition);
+    }
+  }
+
+  #{dc(wrapper)}:has(> #{dc(link)}) {
+    &#{dc(modeMuted)} :is(#{dc(name)}, #{dc(icon)}) {
+      color: var(--hsl-channel-muted);
+    }
+
+    &:hover #{dc(link)} {
+      background: var(--background-mod-subtle);
+
+      #{dc(name)},
+      #{dc(icon)} {
+        color: var(--hsl-channel-hover);
+      }
+    }
+
+    &#{dc(modeUnreadImportant)} {
+      #{dc(name)} {
+        color: var(--hsl-channel-unread);
+        text-shadow: 0 0 3px;
+      }
+
+      #{dc(icon)} {
+        color: var(--hsl-channel-unread);
+        filter: drop-shadow(0 0 3px);
+      }
+
+      &:hover :is(#{dc(name)}, #{dc(icon)}) {
+        color: var(--hsl-channel-unread-hover);
+      }
+    }
+
+    &#{dc(modeSelected)} {
+      #{dc(link)} {
+        background-color: transparent;
+
+        &::before {
+          right: 0;
+          background: var(--hsl-channel-selected-bg);
+          animation: solunar-channel-select 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+      }
+
+      #{dc(name)},
+      #{dc(icon)} {
+        color: var(--hsl-channel-selected);
+      }
+    }
+
+    &#{dc(modeConnected)} {
+      #{dc(name)} {
+        color: var(--hsl-main-color);
+        text-shadow: 0 0 3px;
+      }
+
+      #{dc(icon)} {
+        color: var(--hsl-main-color);
+        filter: drop-shadow(0 0 3px);
+      }
+    }
+  }
+
+  // Voice channel limits & speaking indicator
+  #{dc(wrapper)}:has(> #{dc(users)}),
+  #{dc(users)} {
+    background: transparent;
+  }
+
+  #{dc(users)} {
+    padding: 0 8px 0 6px;
+  }
+
+  #{dc(total)} {
+    padding: 0 6px 0 1px;
+  }
+
+  #{dc(list)}:has(#{dc(avatar)}) {
+    padding-left: 24px;
+  }
+
+  #{dc(avatar)}[style*='var(--status-speaking)']::before {
+    content: '';
+    width: 150px;
+    height: 24px;
+    position: absolute;
+    background: linear-gradient(to right, var(--hsl-main-color) 10%, transparent);
+    opacity: 0.5;
+    z-index: -1;
+    border-radius: 999px 0 0 999px;
+  }
+}
+
+// Private channels / DMs
+#{dc(privateChannels)} {
+  background: var(--solunar-shading-panel);
+  border-right: 1px solid var(--glass-border);
+
+  #{dc(scroller)} {
+    background: transparent;
+    margin-bottom: var(--custom-app-panels-height, 0);
+  }
+
+  #{dc(privateChannelsHeaderContainer)} {
+    &,
+    &:hover {
+      color: var(--hsl-main-color);
+    }
+  }
+
+  #{dc(headerText)} {
+    @include split-divider(currentColor, 2px, 5px);
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  #{dc(privateChannelRecipientsInviteButtonIcon)} {
+    color: var(--hsl-main-color);
+
+    &:hover {
+      color: var(--hsl-hover-color);
+    }
+  }
+
+  #{dc(empty)} {
+    fill: var(--text-default);
+    opacity: 0.15;
+  }
+
+  #{dc(interactive)} {
+    position: relative;
+    border-radius: 4px;
+    transition: background-color var(--solunar-transition), color var(--solunar-transition);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 100% 0 0;
+      z-index: -1;
+      border-radius: 4px;
+      transition: right var(--solunar-transition), background-color var(--solunar-transition);
+    }
+
+    &:hover {
+      background: var(--background-mod-subtle);
+    }
+
+    &#{dc(interactiveSelected)} {
+      background-color: transparent;
+      color: var(--interactive-text-active);
+
+      &::before {
+        right: 0;
+        background: var(--hsl-main-color);
+        animation: solunar-channel-select 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      #{dc(activityStatusText)} {
+        &,
+        strong {
+          color: var(--interactive-text-active);
+        }
+      }
+    }
+  }
+}
+
+// Bottom user / voice / quest dock
+#{dc(panels)} {
+  background: var(--solunar-shading-chrome);
+  border-radius: 0;
+  border: none;
+  border-top: 1px solid var(--glass-border);
+  width: 100%;
+  left: 0;
+  bottom: 0;
+  padding: 8px;
+
+  #{$themes-surface} & #{dc(panel)} {
+    background-color: transparent;
+  }
+
+  #{$themes-surface} & #{dc-all(button, buttonColor)} {
+    background: var(--hsl-main-color);
+
+    &:hover {
+      background: var(--hsl-hover-color);
+    }
+
+    &#{dc(buttonActive)} {
+      background: hsl(from var(--hsl-main-color) h s l / 0.4);
+      color: var(--button-secondary-text-default);
+      border-color: hsl(from var(--hsl-main-color) h s l / 0.25);
+
+      &:hover {
+        background: hsl(from var(--hsl-hover-color) h s l / 0.35);
+      }
+    }
+  }
+
+  #{dc(wrapper)}:has(> #{dc(contentWrapper)}) {
+    background: transparent;
+  }
+
+  #{dc(contentWrapper)} {
+    background: none !important;
+  }
+
+  #{dc(postEnrollmentBackgroundCollapsed)},
+  #{dc(postEnrollmentBackgroundExpanded)} {
+    background-image: none !important;
+    background-color: transparent;
+    border: none;
+  }
+
+  #{dc(questAcceptedHeader)} {
+    visibility: hidden;
+  }
+
+  #{dc(contentInteractable)} {
+    #{dc(postEnrollmentBackgroundExpanded)} {
+      background-color: var(--hsl-popout-shading);
+    }
+
+    #{dc(questAcceptedHeader)} {
+      visibility: visible;
+    }
+  }
+}
+
+#{dc(noiseCancellationPopout)} {
+  @extend %glass-popout;
+}
+
+// Top channel / DM header bar & search
+#{$themes-all} section#{dc(themed)} {
+  background: var(--solunar-shading-chrome);
+  border-bottom: 1px solid var(--glass-border);
+
+  #{dc(dot)} {
+    display: none;
+  }
+
+  #{dc(children)}::after {
+    display: none;
+  }
+
+  #{dc(akaBadge)},
+  #{dc(iconBadgeStyleUnread)} {
+    background: var(--hsl-main-color);
+  }
+
+  #{dc(searchBar)} {
+    background-color: var(--hsl-input-shading);
+    border: 1px solid var(--hsl-input-border-shading);
+    transition: border-color var(--solunar-transition), box-shadow var(--solunar-transition);
+
+    &:focus-within {
+      border-color: var(--hsl-main-color);
+      box-shadow: 0 0 0 2px hsl(from var(--hsl-main-color) h s l / 0.25);
+    }
+  }
+
+  #{dc(searchFilter)},
+  #{dc(searchAnswer)} {
+    background: var(--hsl-main-color);
+  }
+
+  #{dc(searchFilter)} {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  #{dc(searchAnswer)} {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}

@@ -1,0 +1,539 @@
+@use 'core' as *;
+
+// Member list & smooth role-colored selection sweep
+#{dc(membersWrap)},
+#{dc(membersWrap)} > #{dc(container)} {
+  background: none;
+  border: none;
+}
+
+#{dc(members)} {
+  background: var(--solunar-shading-subtle);
+  border-left: 1px solid var(--glass-border);
+
+  #{dc(membersGroup)} {
+    @include split-divider(currentColor, 2px, 5px);
+    color: var(--hsl-main-color);
+    font-weight: 700;
+  }
+
+  :is(#{dc(mulitplePlaceholderUsername)}, #{dc(placeholderAvatar)}, #{dc(placeholderUsername)}) {
+    background: var(--hsl-card-shading);
+  }
+
+  #{dc(member)} {
+    background: transparent;
+    backface-visibility: hidden;
+
+    &:hover #{dc(childContainer)} {
+      background: transparent;
+    }
+  }
+
+  #{dc(memberInner)} {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    transition: transform 0.1s ease;
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  #{dc(name)}:has(> #{dc(nameContainer)}) {
+    width: fit-content;
+  }
+
+  #{dc(nameContainer)} {
+    position: static;
+    z-index: unset;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 0 -8px;
+      background: linear-gradient(to right, var(--background-mod-subtle) 90%, transparent);
+      border-radius: 4px;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity var(--solunar-transition);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 calc(100% + 8px) 0 -8px;
+      background: linear-gradient(to right, var(--hsl-main-color) 90%, transparent);
+      border-radius: 4px;
+      opacity: 0.8;
+      z-index: -1;
+      transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &[style^='color:'] {
+      &::before,
+      &::after {
+        background: linear-gradient(to right, currentColor 90%, transparent);
+      }
+    }
+  }
+
+  #{dc(nameplated)} #{dc(nameContainer)}[style^='color:'] {
+    &::before,
+    &::after {
+      background: linear-gradient(to right, currentColor, transparent);
+    }
+  }
+
+  #{dc(member)}:hover #{dc(nameContainer)} {
+    &::before {
+      opacity: 1;
+    }
+
+    &[style^='color:']::before {
+      opacity: 0.08;
+    }
+  }
+
+  #{dc(selected)} {
+    #{dc(childContainer)} {
+      background-color: transparent;
+    }
+
+    #{dc(nameContainer)} {
+      -webkit-text-fill-color: var(--interactive-text-active);
+      text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
+
+      &::after {
+        right: 0;
+      }
+    }
+
+    :is(#{dc(activityStatusText)}, #{dc(truncated)}, strong) {
+      color: var(--interactive-text-active);
+      text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
+    }
+
+    #{dc(ownerIcon)} {
+      filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.65));
+    }
+  }
+}
+
+#{dc(popoutContentWrapper)},
+#{dc(interactionsContainer)} {
+  @extend %glass-popout;
+}
+
+#{dc(interactionsContainerHeader)} {
+  border: none;
+}
+
+// Modals (scoped strictly to dialog / modal overlay layer)
+#{dc(layer)} #{dc(root)}:is([role='dialog'], :has(> #{dc(header)}, > #{dc(content)}, > #{dc(footer)})) {
+  @extend %glass-modal;
+
+  #{dc(header)},
+  #{dc(content)},
+  #{dc(footer)} {
+    background: transparent;
+  }
+}
+
+#{dc(keyboardShortcutsModal)} {
+  @extend %glass-modal;
+
+  #{dc(keybindGroup)} {
+    background: var(--hsl-card-shading);
+  }
+}
+
+#{dc(combo)} #{dc(key)} {
+  border-color: var(--hsl-hover-color);
+  box-shadow: inset 0 -4px var(--hsl-hover-color);
+
+  &:active {
+    border-color: var(--hsl-main-color);
+    box-shadow: inset 0 -2px var(--hsl-main-color);
+  }
+}
+
+#{dc(quickswitcher)} {
+  #{dc(scroller)} {
+    background: transparent;
+  }
+
+  #{dc(input)} {
+    background: var(--hsl-input-shading);
+    border: 1px solid var(--hsl-input-border-shading);
+
+    &:focus-within {
+      border-color: var(--hsl-main-color);
+      box-shadow: 0 0 0 2px hsl(from var(--hsl-main-color) h s l / 0.25);
+    }
+  }
+
+  #{dc(result)}[aria-selected='true'] {
+    background: var(--hsl-hover-color);
+  }
+}
+
+#{dc(uploadDropModal)} {
+  #{dc(bgScale)} {
+    background: var(--hsl-main-color);
+  }
+
+  #{dc(inner)} {
+    border-color: var(--text-strong);
+  }
+}
+
+#{dc(premiumBrandRefreshBackground)} {
+  @extend %glass-modal;
+  background: var(--hsl-modal-shading) !important;
+}
+
+#{dc(skuSelectModalContent)} {
+  background: transparent;
+}
+
+#{dc(customGiftBoxHighlighted)} {
+  border-color: var(--hsl-main-color);
+}
+
+#{dc(selectedPlan)},
+#{dc(previewContainerSelected)} {
+  background: var(--background-mod-subtle);
+  outline: 2px solid var(--hsl-main-color);
+  border: none;
+}
+
+#{dc(cardInput)} {
+  background-color: var(--hsl-input-shading);
+  border-color: var(--hsl-input-border-shading);
+
+  &#{dc(cardInputFocused)} {
+    border-color: var(--hsl-main-color);
+    box-shadow: 0 0 0 2px hsl(from var(--hsl-main-color) h s l / 0.25);
+  }
+}
+
+#{dc(selectorButton)} {
+  background: var(--background-mod-subtle);
+
+  &#{dc(selectorButtonSelected)} {
+    background: var(--hsl-main-color);
+  }
+}
+
+#{dc(actionButtons)}:has(> button, > a),
+#{dc(imageWrapper)} ~ #{dc(closeButton)} {
+  @extend %glass-modal;
+}
+
+// Unified frosted glass overlays: Menus, Tooltips, Dropdowns, Autocomplete, Pickers, Inbox, Calendar
+#{dc(menu)} {
+  @extend %glass-popout;
+  border-radius: var(--solunar-radius);
+
+  #{dc(colorDefault)} {
+    &#{dc(focused)} {
+      background-color: var(--hsl-hover-color);
+    }
+
+    &:active:not(#{dc(hideInteraction)}) {
+      background-color: var(--hsl-main-color);
+    }
+  }
+
+  #{dc(colorDanger)} {
+    &#{dc(focused)} {
+      background-color: var(--hsl-danger-color);
+
+      &:not(#{dc(checkboxContainer)}) path {
+        fill: var(--interactive-text-active);
+      }
+    }
+
+    &:active:not(#{dc(hideInteraction)}) {
+      background-color: var(--hsl-danger-color);
+      color: var(--interactive-text-active);
+    }
+  }
+
+  #{dc(item)}#{dc(focused)} #{dc(label)} {
+    color: var(--interactive-text-active);
+  }
+
+  #set-status-submenu-online#{dc(focused)} {
+    background-color: var(--hsl-online-color);
+  }
+  #set-status-submenu-idle#{dc(focused)} {
+    background-color: var(--hsl-idle-color);
+  }
+  #set-status-submenu-dnd#{dc(focused)} {
+    background-color: var(--hsl-dnd-color);
+  }
+  #set-status-submenu-invisible#{dc(focused)} {
+    background-color: var(--hsl-offline-color);
+  }
+}
+
+#{dc(tooltip)} {
+  @extend %glass-popout;
+
+  #{dc(caretIcon)} #{dc(caretFill)} {
+    fill: var(--hsl-popout-shading);
+  }
+}
+
+#{dc(popout)}:has(> #{dc(option)}),
+#{dc(selectDropdown)} {
+  @extend %glass-popout;
+
+  #{dc(option)} {
+    border-radius: 6px;
+    margin: 2px 6px;
+
+    &[aria-selected='true'] {
+      background: var(--hsl-main-color);
+    }
+  }
+}
+
+#{dc(selectField)}:not(#{dc(isInert)}):is(#{dc(isFocused)}, :focus-within) {
+  outline-color: var(--hsl-main-color);
+}
+
+#{dc(listBox)}:not(:focus-within) #{dc(listBoxItem)}[data-focus-visible='true'],
+.keyboard-mode #{dc(listBoxItem)}:focus {
+  outline: none;
+  background: var(--hsl-main-color);
+}
+
+#{dc(autocomplete)} {
+  @extend %glass-popout;
+
+  #{dc(clickable)} {
+    &[aria-disabled='false'] #{dc(base)}:hover,
+    &[aria-selected='true'] #{dc(base)} {
+      background: var(--hsl-hover-color);
+    }
+  }
+}
+
+// Emoji / GIF / Sticker / Soundboard pickers
+#{dc(contentWrapper)}:has(#{dc(emojiPicker)}, #{dc(navButton)}),
+#{dc(emojiPicker)},
+#{dc(picker)}:has(#{dc(soundButtonWrapper)}) {
+  @extend %glass-popout;
+}
+
+#{dc(emojiPickerHasTabWrapper)} #{dc(emojiPicker)},
+#{dc(contentWrapper)} #{dc(inspector)} {
+  background: transparent;
+  border: none;
+}
+
+#{dc(navButton)} {
+  border-radius: 6px;
+
+  &:hover {
+    background: var(--background-mod-subtle);
+  }
+
+  &#{dc(navButtonActive)} {
+    background: var(--hsl-main-color);
+  }
+}
+
+#{dc(emojiItemSelected)},
+#{dc(stickerInspected)} #{dc(inspectedIndicator)} {
+  background: var(--background-mod-subtle);
+}
+
+#{dc(categoryItemDefaultCategorySelected)},
+#{dc(stickerCategoryGenericSelected)},
+#{dc(firstPartyCategorySelected)} {
+  &,
+  &:hover {
+    background: var(--hsl-main-color);
+  }
+}
+
+:is(#{dc(soundButton)}, #{dc(soundButtonRefresh)}) {
+  background-color: var(--background-mod-subtle);
+
+  &:is(:hover, :focus-within, #{dc(focused)}) {
+    border-color: var(--hsl-main-color);
+    background-color: var(--hsl-card-shading);
+  }
+}
+
+// Inbox, pins, threads browser, search popout & calendar
+#{dc(messagesPopoutWrap)},
+#{dc(container)}:has(#{dc(channelHeader)}),
+#{dc(container)}:has(> #{dc(resultsGroup)}),
+#{dc(browser)}:has(#{dc(createThreadButton)}, #{dc(listItem)}),
+#{dc(contentWarningPopout)},
+#{dc(rolePopout)} {
+  @extend %glass-popout;
+}
+
+#{dc(channelHeader)} {
+  background: var(--hsl-popout-shading);
+}
+
+#{dc(messageGroupWrapper)} {
+  background: var(--background-mod-subtle);
+  border: 1px solid var(--glass-border);
+}
+
+#{dc(calendarPicker)} {
+  .react-datepicker {
+    @extend %glass-popout;
+
+    &__header {
+      background: transparent;
+    }
+
+    &__current-month {
+      color: var(--hsl-main-color);
+    }
+
+    &__month {
+      @extend %glass-card;
+      border-color: var(--hsl-main-color);
+      border-radius: 6px;
+    }
+
+    &__day {
+      &--selected::after,
+      &--keyboard-selected,
+      &--selected:hover,
+      &:hover {
+        background: var(--hsl-main-color);
+      }
+
+      &--disabled,
+      &--disabled:hover {
+        background: transparent;
+      }
+    }
+  }
+}
+
+// User Profiles & Status Masks
+.user-profile-popout:not(.custom-user-profile-theme)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--user-popout-image) var(--user-popout-position) / var(--user-popout-size) no-repeat;
+  background-attachment: var(--user-popout-attachment);
+  filter: var(--user-popout-filter);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+:is(.user-profile-modal, .user-profile-modal-v2):not(.custom-user-profile-theme)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--user-modal-image) var(--user-modal-position) / var(--user-modal-size) no-repeat;
+  background-attachment: var(--user-modal-attachment);
+  filter: var(--user-modal-filter);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+:is(.user-profile-popout, .user-profile-modal, .user-profile-modal-v2, .user-profile-sidebar-redesign) {
+  border: 1px solid var(--glass-border);
+
+  &:not(.custom-user-profile-theme) {
+    background: var(--hsl-background-shading);
+
+    &.user-profile-sidebar-redesign {
+      background: var(--solunar-shading-subtle);
+    }
+
+    > #{dc(inner)},
+    #{dc(footerButton)},
+    #{dc(aside)} {
+      background: transparent;
+    }
+
+    #{dc(overlay)} {
+      @extend %glass-card;
+    }
+
+    #{dc(role)} {
+      border-radius: 4px;
+      position: relative;
+
+      #{dc(roleCircle)}::before {
+        content: '';
+        inset: -1px;
+        position: absolute;
+        background: inherit;
+        opacity: 0.2;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+#{dc(profileNote)} textarea {
+  margin-top: 2px;
+  border-color: var(--hsl-input-border-shading);
+  background: var(--hsl-input-shading);
+
+  &:focus,
+  &:focus:hover {
+    background: var(--hsl-input-shading);
+    border-color: var(--hsl-main-color);
+  }
+}
+
+.custom-user-profile-theme {
+  #{dc(top)} #{dc(item)} {
+    --selected-tab-item-color: var(--profile-gradient-secondary-color);
+
+    &#{dc(selected)} {
+      --selected-tab-item-color: var(--profile-gradient-primary-color);
+    }
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--profile-gradient-primary-color);
+  }
+
+  textarea:focus,
+  textarea:focus:hover {
+    border-color: var(--profile-gradient-primary-color);
+    background: var(--user-profile-note-background-focus);
+  }
+}
+
+#{dc(profilePopout)} {
+  @extend %glass-popout;
+}
+
+// SVG avatar presence ring color overrides
+#{dc(mask)} {
+  rect[fill='#86878b'] {
+    fill: var(--hsl-offline-color);
+  }
+  rect[fill='#5a8e6d'] {
+    fill: var(--hsl-online-color);
+  }
+  rect[fill='#d8b575'] {
+    fill: var(--hsl-idle-color);
+  }
+  rect[fill='#b86163'] {
+    fill: var(--hsl-dnd-color);
+  }
+  rect[fill='#9147ff'] {
+    fill: var(--hsl-streaming-color);
+  }
+}

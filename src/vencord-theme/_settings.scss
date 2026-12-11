@@ -1,60 +1,43 @@
-@use 'backend' as *;
-// Vencord stuff
+@use 'core' as *;
 
-// BUTTON
 .vc-btn-primary {
-  background: cv('color.main');
+  background: var(--hsl-main-color);
   border-color: transparent;
-  border-radius: 4px;
+  border-radius: 6px;
+  transition: background-color var(--solunar-transition);
+
   &:hover {
-    background: cv('color.hover');
+    background: var(--hsl-hover-color);
     border-color: transparent;
   }
 }
 
-// SWITCH
 .vc-switch-container {
-  background: hsl(from var(--interactive-text-default) h s l/.2) !important;
+  background: hsl(from var(--interactive-text-default) h s l / 0.2) !important;
+
   &.vc-switch-checked {
-    background: cv('color.main') !important;
+    background: var(--hsl-main-color) !important;
+
     path {
-      fill: cv('color.main');
+      fill: var(--hsl-main-color);
     }
   }
 }
 
-// SETTINGS CARDS
-.vc-card-base {
-  background: cv('shading.card');
-  border: 1px solid transparent;
-}
-.vc-plugin-ui-elements-button {
-  &:hover {
-    background: cv('shading.card');
-    border: 1px solid cv('color.main');
-  }
-}
-#{c(vencord quickActions pill)} {
-  background: cv('shading.card');
-  border: 1px solid transparent;
-  &:hover {
-    background: cv('shading.card');
-    box-shadow: none;
-    border-color: cv('color.main');
-    transform: none;
-  }
-}
+.vc-card-base,
+.vc-settings-quickActions-pill,
 .vc-addon-card {
-  background: cv('shading.card');
-  border: none;
-  &:hover {
-    background: cv('shading.card');
-    transform: none;
-    box-shadow: none;
-  }
+  @include glass-card;
+  transition: border-color var(--solunar-transition), background-color var(--solunar-transition);
 }
 
-// NOTIFICATION
+:is(.vc-plugin-ui-elements-button, .vc-settings-quickActions-pill, .vc-addon-card):hover {
+  background: var(--hsl-card-shading);
+  border-color: var(--hsl-main-color);
+  box-shadow: none;
+  transform: none;
+}
+
 .vc-notification-root {
-  background: cv('shading.popout');
+  @include glass-popout;
 }

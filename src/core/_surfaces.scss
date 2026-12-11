@@ -1,0 +1,60 @@
+/// Shared extend-only frosted glass surface rules (deduplicates emitted CSS rules across modules).
+%glass-popout {
+  background: var(--hsl-popout-shading);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+%glass-modal {
+  background: var(--hsl-modal-shading);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+%glass-card {
+  background: var(--hsl-card-shading);
+  border: 1px solid var(--glass-border);
+}
+
+%glass-card-subtle {
+  background: var(--background-mod-subtle);
+  border: 1px solid var(--glass-border);
+}
+
+/// Parameterized surface mixins for addon targets or custom overrides.
+@mixin glass-popout($bg: var(--hsl-popout-shading), $border: var(--glass-border), $shadow: var(--glass-shadow)) {
+  background: $bg;
+  border: 1px solid $border;
+  box-shadow: $shadow;
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+@mixin glass-card($bg: var(--hsl-card-shading), $border: var(--glass-border)) {
+  background: $bg;
+  border: 1px solid $border;
+}
+
+/// Centered label flanked by fading gradient hairline rules.
+@mixin split-divider($color: currentColor, $thickness: 2px, $gap: 6px, $animate: false) {
+  display: flex;
+  align-items: center;
+  &::before,
+  &::after {
+    content: '';
+    height: $thickness;
+    flex-grow: 1;
+    @if $animate {
+      transition: flex-grow 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-image 0.2s ease;
+    }
+  }
+  &::before {
+    background: linear-gradient(to left, #{$color} 50%, transparent);
+    margin-right: $gap;
+  }
+  &::after {
+    background: linear-gradient(to right, #{$color} 50%, transparent);
+    margin-left: $gap;
+  }
+}

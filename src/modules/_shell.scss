@@ -290,6 +290,26 @@
   background: var(--solunar-shading-panel);
   border-right: 1px solid var(--glass-border);
 
+  #{dc(searchBar)} {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+
+    #{dc(searchBarComponent)} {
+      background: var(--hsl-input-shading);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      transition: background-color var(--solunar-transition), border-color var(--solunar-transition), color var(--solunar-transition);
+
+      &:hover {
+        background: hsl(from var(--normal-text) h s l / 0.08);
+        border-color: var(--glass-border-hover);
+        color: var(--text-default);
+      }
+    }
+  }
+
   #{dc(scroller)} {
     background: transparent;
     margin-bottom: var(--custom-app-panels-height, 0);
@@ -329,24 +349,32 @@
     border-radius: 8px;
     transition: background-color var(--solunar-transition), box-shadow var(--solunar-transition), color var(--solunar-transition);
 
+    #{dc(link)} {
+      background: transparent;
+    }
+
     &:hover {
       background: hsl(from var(--normal-text) h s l / 0.06);
     }
 
-    &#{dc(interactiveSelected)} {
-      background: hsl(from var(--hsl-main-color) h s l / 0.2);
-      box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.36);
+    &#{dc(interactiveSelected)},
+    &#{dc(selected)} {
+      background: hsl(from var(--hsl-main-color) h s l / 0.22);
+      box-shadow: inset 0 0 0 1px hsl(from var(--hsl-main-color) h s l / 0.4);
       color: var(--interactive-text-active);
 
       &::before {
         @extend %solunar-indicator-bar;
       }
 
-      #{dc(activityStatusText)} {
-        &,
-        strong {
-          color: var(--interactive-text-active);
-        }
+      #{dc(link)},
+      #{dc(name)},
+      #{dc(content)},
+      #{dc(subText)},
+      #{dc(linkButtonIcon)},
+      #{dc(activityStatusText)},
+      #{dc(activityStatusText)} strong {
+        color: var(--interactive-text-active);
       }
     }
   }

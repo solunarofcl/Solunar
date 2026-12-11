@@ -335,6 +335,21 @@
     padding-left: 24px;
   }
 
+  :is(#{dc(avatar)}, #{dc(avatarSmall)}, #{dc(userAvatar)}, #{dc(avatarContainer)}),
+  #{dc(listCollapse)} :is(#{dc(userSmall)}, #{dc(avatarSmall)}, #{dc(avatarContainer)}, #{dc(userAvatar)}),
+  #{dc(voiceUser)} :is(#{dc(avatar)}, #{dc(avatarSmall)}, #{dc(userAvatar)}, #{dc(avatarContainer)}) {
+    border-radius: 50%;
+
+    img {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  }
+
+  #{dc(listCollapse)} :is(#{dc(userSmall)}, #{dc(avatarSmall)}, #{dc(avatarContainer)}, #{dc(userAvatar)}) {
+    overflow: hidden;
+  }
+
   #{dc(avatar)}[style*='var(--status-speaking)']::before {
     content: '';
     width: 150px;

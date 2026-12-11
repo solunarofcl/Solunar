@@ -1,6 +1,17 @@
 @use 'core' as *;
 
 // Frosted glass layout for User / Channel / Guild Settings
+#{dc(outerContainer)}:has(#{dc(sidebar)}),
+#{dc(modalContent)}:has(#{dc(modalContentInner)}) {
+  @extend %glass-modal;
+}
+
+#{dc(outerContainer)}:has(#{dc(sidebar)}) #{dc(modalContent)},
+#{dc(modalContentInner)} {
+  background: none;
+  backdrop-filter: none;
+}
+
 #{dc(standardSidebarView)} {
   background: transparent;
 

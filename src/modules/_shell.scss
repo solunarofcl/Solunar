@@ -498,30 +498,30 @@
     display: none;
   }
 
-  #{$themes-surface} & #{dc(panel)} {
+  #{$themes-all} & #{dc(panel)} {
     background-color: transparent;
   }
 
-  #{$themes-surface} & #{dc-all(button, buttonColor)} {
+  #{$themes-all} & :is(button#{dc-all(button, buttonColor)}, #{dc(actionButtons)} button#{dc(button)}) {
     background: hsl(from var(--normal-text) h s l / 0.05);
     border: 1px solid hsl(from var(--normal-text) h s l / 0.07);
     color: var(--interactive-text-default);
     border-radius: 8px;
     transition: background-color var(--solunar-transition), border-color var(--solunar-transition), color var(--solunar-transition), box-shadow var(--solunar-transition);
 
-    &:hover {
+    &:hover:not(:disabled, #{dc(disabled)}) {
       background: hsl(from var(--hsl-hover-color) h s l / 0.28);
       border-color: var(--glass-border-hover);
       color: var(--interactive-text-active);
     }
 
-    &#{dc(buttonActive)} {
+    &:is(#{dc(buttonActive)}, [aria-pressed='true'], [aria-expanded='true']) {
       background: hsl(from var(--hsl-main-color) h s l / 0.34);
       border-color: var(--hsl-main-color);
       color: var(--interactive-text-active);
       box-shadow: 0 0 10px hsl(from var(--hsl-main-color) h s l / 0.28);
 
-      &:hover {
+      &:hover:not(:disabled, #{dc(disabled)}) {
         background: hsl(from var(--hsl-hover-color) h s l / 0.42);
       }
     }

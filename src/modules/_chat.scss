@@ -150,14 +150,73 @@
     background: var(--hsl-main-color) !important;
   }
 
-  #{dc(participantsButton)},
-  #{dc(buttonSection)} {
+  #{dc(participantsButton)} {
     @extend %glass-popout;
     border-radius: 6px;
   }
+}
 
-  #{dc(colorable)}#{dc(disconnect)} {
-    background: var(--hsl-danger-color);
+#{$themes-all} :is(#{dc(callContainer)}, #{dc(videoControls)}, #{dc(wrapper)}:has(> #{dc(buttonSection)})) {
+  #{dc(buttonSection)} {
+    @extend %glass-popout;
+    border-radius: 12px;
+  }
+
+  #{dc(attachedCaretButtonContainer)} {
+    background: transparent;
+  }
+
+  #{dc(colorable)} {
+    border: none;
+    transition: background-color var(--solunar-transition), color var(--solunar-transition), box-shadow var(--solunar-transition);
+
+    &#{dc(primaryDark)} {
+      background: hsl(from var(--normal-text) h s l / 0.05);
+      color: var(--interactive-text-default);
+
+      &:hover:not(:disabled, #{dc(disabled)}) {
+        background: hsl(from var(--hsl-hover-color) h s l / 0.28);
+        color: var(--interactive-text-active);
+      }
+    }
+
+    &#{dc(primaryDark)}:is([aria-pressed='true'], [aria-expanded='true']),
+    &#{dc('white')} {
+      background: hsl(from var(--hsl-main-color) h s l / 0.34);
+      color: var(--interactive-text-active);
+      box-shadow: inset 0 0 0 1px var(--hsl-main-color), 0 0 10px hsl(from var(--hsl-main-color) h s l / 0.28);
+
+      &:hover:not(:disabled, #{dc(disabled)}) {
+        background: hsl(from var(--hsl-hover-color) h s l / 0.42);
+      }
+    }
+
+    &#{dc('red')} {
+      background: hsl(from var(--hsl-danger-color) h s l / 0.85);
+      color: var(--text-strong);
+
+      &:hover:not(:disabled, #{dc(disabled)}) {
+        background: hsl(from var(--hsl-danger-color) h s l / 0.72);
+      }
+    }
+
+    &#{dc('green')} {
+      background: hsl(from var(--hsl-success-color) h s l / 0.85);
+      color: var(--text-strong);
+
+      &:hover:not(:disabled, #{dc(disabled)}) {
+        background: hsl(from var(--hsl-success-color) h s l / 0.72);
+      }
+    }
+
+    &#{dc(disconnect)} {
+      background: var(--hsl-danger-color);
+      color: var(--text-strong);
+
+      &:hover:not(:disabled, #{dc(disabled)}) {
+        background: hsl(from var(--hsl-danger-color) h s l / 0.82);
+      }
+    }
   }
 }
 

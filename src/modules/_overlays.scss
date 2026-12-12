@@ -217,7 +217,7 @@
   }
 }
 
-#{dc(actionButtons)}:has(> button, > a),
+:is(#{dc(carouselModal)} #{dc(actionButtons)}, #{dc(imageWrapper)} ~ #{dc(actionButtons)}, #{dc-all(actionButtons, base)}):has(> button, > a),
 #{dc(imageWrapper)} ~ #{dc(closeButton)} {
   @extend %glass-modal;
 }
